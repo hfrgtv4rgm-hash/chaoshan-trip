@@ -22,6 +22,10 @@
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const hm = m => (m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + (m % 60) + ' 分' : '') : m + ' 分鐘');
   const stripNums = s => String(s).replace(/[①-⑳]\s?/g, '');
+  /* 大眾點評：撳「點評 App」→ 複製舖名 + 開 App（有 shop ID 就直接試開舖頁）；網頁連結做後備 */
+  const dpUuid = url => { const m = /\/shopinfo\/([A-Za-z0-9]+)/.exec(url || ''); return m ? m[1] : ''; };
+  const dpBtns = (kw, url, label) => '<a class="link-btn dp-app" href="#" data-dpname="' + esc(kw) + '" data-dpuuid="' + dpUuid(url) + '">' + (label || '點評 App') + '</a>' +
+    (url ? '<a class="link-btn dp-web" target="_blank" rel="noopener" href="' + esc(url) + '">網頁</a>' : '');
   const VB = { ok:'<span class="vb ok">已核實</span>', est:'<span class="vb est">估算</span>', na:'<span class="vb na">未公佈</span>' };
 
   if (store.get('dataVersion', 0) !== (T.meta.dataVersion || 1)) {
@@ -227,7 +231,7 @@
     if (it.note) sub += '<div class="sub-note">' + it.note + '</div>';
     if (it.picks) sub += '<ul class="picks">' + it.picks.map(k => '<li><b>' + esc(k.n) + '</b> ' + (k.ok ? '<span class="vb ok">點評必吃榜</span>' : k.r ? '<span class="vb ok">點評 ★' + esc(k.r) + '</span>' : '<span class="vb est">未核實</span>') + '<div class="small">' + esc(k.d) + '</div><div class="links">' +
       '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(k.kw, k.c) + '">高德搜尋</a>' +
-      (k.url || k.dp ? '<a class="link-btn" target="_blank" rel="noopener" href="' + esc(k.url || ('https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw))) + '">點評 ↗</a>' : '') + '</div></li>').join('') + '</ul>';
+      (k.url || k.dp ? dpBtns(k.kw, k.url) : '') + '</div></li>').join('') + '</ul>';
     const ph = p ? photoOf(p) : null;
     act = '<div class="act-wrap">' + (ph ? imgTag(ph, 'act-thumb', p.zh) : '') + '<div>' + pin + hotelIcon + esc(title) +
       (p && p.approx ? '<span class="vb est">位置約略</span>' : '') +
@@ -604,7 +608,7 @@
       if (!meals.length) return '';
       return '<div class="fbd-card" style="--c:' + d.color + '"><h4>Day ' + d.n + ' · ' + esc(d.label) + '<span>' + esc(d.area) + '</span></h4><ul>' +
         meals.map(it => '<li><span class="t">' + esc(it.time) + '</span><b>' + esc(stripNums(it.title || '').replace(/^🍽\s*/, '')) + '</b>' +
-          (it.picks ? '<div class="shops">' + it.picks.map(k => '<a target="_blank" rel="noopener" href="' + dpUrl(k) + '">' + (k.ok ? '⭐ ' : '') + esc(k.n) + (k.r ? ' ★' + esc(k.r) : '') + '</a>').join('') + '</div>' : '') + '</li>').join('') +
+          (it.picks ? '<div class="shops">' + it.picks.map(k => '<a href="#" class="dp-app" data-dpname="' + esc(k.kw) + '" data-dpuuid="' + dpUuid(k.url) + '">' + (k.ok ? '⭐ ' : '') + esc(k.n) + (k.r ? ' ★' + esc(k.r) : '') + '</a>').join('') + '</div>' : '') + '</li>').join('') +
         '</ul></div>';
     }).join('');
     $('#foodPlaces').innerHTML = '<tr><th>行程日</th><th>餐廳</th><th>點評推薦菜</th><th>點評評分</th><th>人均</th><th>連結</th></tr>' +
@@ -614,7 +618,7 @@
         const mapLinks = p ? '<a class="gmap-btn maponly-btn" data-showplace="' + f.place + '">📍 地圖</a> <a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>'
           : '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(f.search || f.name, city) + '">高德搜尋</a>';
         const dpCity = f.city || ({ '潮州':221, '揭阳':222 }[city] || 207);
-        const dpLink = ' <a class="link-btn" target="_blank" rel="noopener" href="' + esc(f.url || ('https://www.dianping.com/search/keyword/' + dpCity + '/0_' + encodeURIComponent(f.dpkw || f.search || f.name))) + '">點評 ↗</a>';
+        const dpLink = ' ' + dpBtns(f.dpkw || f.search || f.name.replace(/（.*?）|\(.*?\)/g, ''), f.url);
         return '<tr><td class="small"><b>' + esc(f.day) + '</b></td><td><b>' + esc(f.name) + '</b><div class="small">' + esc(f.area) + '</div>' + (f.note ? '<div class="small">' + esc(f.note) + '</div>' : '') + '</td><td>' + esc(f.dish) + '</td><td class="small">' + (f.city && f.v === 'ok' ? '⭐ ' : '') + esc(f.dp || '—') + '</td><td>' + esc(f.cost) + ' ' + VB[f.v] + '</td><td><div class="links">' + mapLinks + dpLink + '</div></td></tr>';
       }).join('');
   }
@@ -741,6 +745,18 @@
       im.src = url;
     });
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.dp-app');
+    if (!b) return;
+    e.preventDefault();
+    const name = b.dataset.dpname, uuid = b.dataset.dpuuid;
+    const go = () => { location.href = uuid ? 'dianping://shopinfo?shopuuid=' + uuid : 'dianping://'; };
+    let toast = document.getElementById('dpToast');
+    if (!toast) { toast = document.createElement('div'); toast.id = 'dpToast'; document.body.appendChild(toast); }
+    toast.textContent = '已複製「' + name + '」— 喺點評 App 搜尋貼上';
+    toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 3500);
+    (navigator.clipboard ? navigator.clipboard.writeText(name).catch(() => {}) : Promise.resolve()).then(() => setTimeout(go, 250));
+  });
   function renderAll(){
     renderPlanSwitches(); renderHero(); renderOverview(); renderWeather(); renderItin();
     renderHotels(); renderTransport(); renderFood(); renderBudget(); renderTips();

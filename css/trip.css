@@ -266,3 +266,9 @@ table.itin th:nth-child(5),table.itin td:nth-child(5){width:44px;}
   table.itin .act-thumb{max-width:96px;}
   .picks{grid-template-columns:1fr;}
 }
+
+/* 點評 App 掣 */
+.link-btn.dp-app{background:#ff6633;color:#fff;border-color:#ff6633}
+.link-btn.dp-web{opacity:.75}
+#dpToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(40,30,20,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9999;max-width:90vw;text-align:center}
+#dpToast.on{opacity:1;transform:translateX(-50%) translateY(0)}

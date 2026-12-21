@@ -18,7 +18,7 @@ window.TRIP = {
     startDate: '2026-12-23',
     endDate: '2026-12-27',
     defaultTravellers: 6,
-    dataVersion: 9,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
+    dataVersion: 10,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
     fxHKDperCNY: 1.09,      // ≈ 匯率，可喺「預算」頁修改
     researchedOn: '2026-11-24',
     storagePrefix: 'stc:'   // localStorage 前綴，避免同 Hokkaido 版互相覆蓋
@@ -176,7 +176,7 @@ window.TRIP = {
         { place:'songjing', why:'睇唔睇到井口要靠潮退（之前已刪）。' },
         { place:'qianao', why:'同長山尾燈塔重複（之前已刪）。' }
       ],
-      merged: '北回歸線廣場同自然之門係同一個園區，合併為一站；長山尾燈塔改喺 Day 3 離島時順路停 30 分鐘。',
+      merged: '北回歸線廣場同自然之門係同一個園區，合併為一站；長山尾燈塔改喺 Day 2 過島時睇日落；青澳灣改到 Day 3 朝早。',
       result: 'Day 2 行車由約 102 km 減到約 86 km，16:35 已入住；Day 3 唔使 07:30 起身，09:00 先出發，潮州成日步行；新增 🎭 密室逃脫（汕頭）、💆 沖腳按摩（揭陽）、🍧 糖水、滷鵝、打冷。',
       optional: '如果 Day 2 下晝仲有精神：雲澳喺青澳去酒店方向附近，可以順路兜一兜；潮州西湖就喺停車場旁邊，取車前可行一個圈。'
     }
@@ -203,73 +203,68 @@ window.TRIP = {
       route:['stStation','hotelQJ','longyan','hotelQJ'] },
 
     B2: { n:2, date:'2026-12-25', label:'12/25（五）', color:'#3e6e8e', area:'汕頭 → 南澳島',
-      title:'Day 2 · 門店取車 → 汕頭老城早餐 → 密室逃脫 → 南澳青澳灣，住南澳', summary:'司機 07:20 先搭滴滴去馬達租車門店（龍湖區南方商貿廣場）08:00 取車，揸返酒店接其他人同行李。09:05 起慢慢行汕頭老城食早餐，10:45 玩密室逃脫，食完午餐先過南澳，只去青澳灣同北回歸線廣場，16:35 入住休息。行車約 86 km。',
+      title:'Day 2 · 門店取車 → 汕頭老城早餐 → 阿弟滷鵝 → 14:00 密室 → 長山尾日落，住南澳', summary:'司機 07:20 先搭滴滴去馬達租車門店 08:00 取車，揸返酒店接人上行李。上午慢慢行汕頭老城食早餐，午餐丹霞阿弟滷鵝 + 如如糯米，14:00 玩大師時刻密室（14:00 先開門），之後過南澳喺長山尾燈塔睇日落，17:45 入住。',
       note:'<b>✂ 鬆動版：</b>刪咗黃花山打卡線、雲澳、總兵府（南澳環島兜一圈要約 100 km，三個點都係「順路影相」級數）。南澳只留最值得去嘅<b>青澳灣</b>同<b>北回歸線廣場／自然之門</b>；長山尾燈塔改喺 Day 3 離島時順路停。<br><b>🎭 密室：</b>汕頭選擇最多，所以放喺上午。三間都係網上文章／地圖資料 <span class="vb est">未核實</span>，出發前喺點評／美團睇最新評分、預約 4 人場次。',
       items:[
         { time:'07:20–07:40', type:'free', title:'🚕 司機 1 人搭滴滴去 馬達租車門店（其他人喺酒店等）', note:'門店：广东省汕头市龙湖区新津街道南方商贸广场管理处（飛豬訂單），營業 08:00–22:00。<b>門店座標未能核實</b>，車程為估算：前一晚喺飛豬「地圖指引」睇距離。其他 5 人慢慢退房，行李落大堂。', links:[['高德搜門店','https://uri.amap.com/search?keyword=%E5%8D%97%E6%96%B9%E5%95%86%E8%B4%B8%E5%B9%BF%E5%9C%BA%20%E9%A9%AC%E8%BE%BE%E7%A7%9F%E8%BD%A6&city=%E6%B1%95%E5%A4%B4&callnative=1']], cost:{amt:30, per:'group', cat:'local', est:true} },
         { time:'08:00–08:30', type:'car', title:'🚙 門店取車：嵐圖夢想家（7 座 MPV · 插電混動 · 自動波）', note:'租期 12/25 08:00 開始。<b>司機帶齊</b>：回鄉證 + 內地駕照／12123 電子駕照。驗車：影低車身四周、輪胎、玻璃、油量／電量同里數；問清<b>油量政策</b>、插電混動點用、<b>尾箱放唔放到 6 個喼</b>（第三排坐人後尾箱細），同 12/27 潮汕站上門收車點約。簽合同。', links:[['高德搜門店','https://uri.amap.com/search?keyword=%E5%8D%97%E6%96%B9%E5%95%86%E8%B4%B8%E5%B9%BF%E5%9C%BA%20%E9%A9%AC%E8%BE%BE%E7%A7%9F%E8%BD%A6&city=%E6%B1%95%E5%A4%B4&callnative=1']] },
         { time:'08:30–08:50', type:'car', place:'hotelQJ', title:'🚗 揸車返全季酒店接人、上行李', note:'由門店返酒店，距離未核實（估算 20 分鐘）。酒店有免費泊車，可以泊低先上行李。' },
         { time:'08:50–09:05', type:'drive', from:'hotelQJ', to:'oldtown', km:5.2, osrm:7, est:15, note:'自駕，泊小公園附近停車場（大型 MPV，泊外圍再步行）' },
-        { time:'09:05–10:30', dur:'約 1.5 小時', type:'sight', place:'oldtown', title:'汕頭老城 ＋ 小公園 — 騎樓街慢慢行 ＋ 🍽 早餐', also:'smallpark', picks:[
+        { time:'09:05–11:05', dur:'約 2 小時', type:'sight', place:'oldtown', title:'汕頭老城 ＋ 小公園 — 騎樓街慢慢行 ＋ 🍽 早餐', also:'smallpark', picks:[
             { n:'侗平腸粉（同平路店）', d:'全家福腸粉 · 點評 4.3 · ¥15／人', kw:'侗平肠粉 同平路', c:'汕头', dp:207, ok:true },
             { n:'松英汫洲蠔仔粥（小公園店）', d:'蠔仔烙、蠔仔粥 · 點評 4.4 · ¥65／人（如已開門）', kw:'松英汫洲蚝仔粥', c:'汕头', dp:207, ok:true },
             { n:'老媽宮粽球', d:'鹹甜粽球 · 老字號（唔喺必吃榜）', kw:'老妈宫粽球', c:'汕头', dp:207 }
           ], cost:{amt:50, per:'person', cat:'food', est:true} },
-        { time:'10:30–10:45', type:'free', title:'🚗 自駕去密室（老城出發約 10–15 分鐘，視乎揀邊間）', note:'車程為估算；泊商場停車場。' },
-        { time:'10:45–12:15', dur:'約 1.5 小時', type:'sight', title:'🎭 密室逃脫（6 人一場）', note:'<b>要 book</b>：12/25 聖誕節又係星期五，好多人玩。今日就喺大眾點評／美團揀 10:45 左右場次，揀<b>啱 6 人玩嘅主題</b>（每個主題有人數上下限，6 人通常 OK，落單前睇清楚），確認營業時間同 6 人價錢。行李放車尾。',
+        { time:'11:05–11:20', type:'free', title:'🚗 自駕去丹霞莊（萬象城／蘇寧廣場一帶）', note:'車程為估算，泊附近停車場；之後午餐、甜品、密室都喺呢一帶。' },
+        { time:'11:20–12:30', dur:'約 1 小時 10 分', type:'meal', title:'🍽 午餐：丹霞阿弟鵝肉 ＋ 🍡 如如糯米甜品', note:'兩間都喺丹霞莊（中區、西區），食完行過去食甜品。6 人叫兩份滷鵝拼盤。',
           picks:[
-            { n:'神盾局密室', d:'萬象城五樓（多篇文章話喺萬象城，屬金平定龍湖有出入）· 非恐解謎 · 人均約 ¥78（文章）', kw:'神盾局 密室', c:'汕头', dp:207 },
-            { n:'Again·密室逃脫館', d:'金砂東路 97 號附近 · 非恐、無 NPC · 人均約 ¥82（360 地圖，129 條點評）', kw:'Again 密室逃脱', c:'汕头', dp:207 },
-            { n:'J先生真人實景密室', d:'長平路 93 號華乾大廈 2 樓 · 重恐、有 NPC · ¥99–108／人（文章）· 鍾意驚嚇先揀', kw:'J先生 真人实景密室', c:'汕头', dp:207 }
-          ], cost:{amt:90, per:'person', cat:'fun', est:true} },
-        { time:'12:15–13:15', dur:'約 1 小時', type:'meal', title:'🍽 午餐：密室附近（萬象城／龍眼南路一帶）＋ 🍡 甜品', note:'你揀嘅：滷鵝 + 糯米甜品都喺萬象城丹霞莊一帶；想食牛肉火鍋就去阿坤（東方公園，距離未核實）。Day 1 夜宵冇食到嘅都可以補。', picks:[
-            { n:'丹霞阿弟鵝肉店（丹霞莊中區店）', d:'滷鵝熟食 · 丹霞南街丹霞莊中區 40 棟底層 · 萬象城／蘇寧廣場 · ¥21／人', kw:'丹霞阿弟鹅肉店', c:'汕头', dp:207, r:'4.1', url:'https://m.dianping.com/shopinfo/G1GYMBjvNG4QFCD7' },
-            { n:'阿坤手槌牛肉丸·牛肉火鍋（平東一街店）', d:'潮汕牛肉火鍋 · 平東一街 17 號 · 東方公園 · ¥93／人 · 6 人建議訂位', kw:'阿坤手槌牛肉丸 平东一街', c:'汕头', dp:207, r:'4.6', url:'https://m.dianping.com/shopinfo/H5zYKRD6FLfYDPRI' },
-            { n:'如如糯米鋪（總店）', d:'🍡 糯米甜品 · 丹霞莊西區 36 幢 106 號 · 萬象城／蘇寧廣場 · ¥14／人', kw:'如如糯米铺 总店', c:'汕头', dp:207, r:'4.0', url:'https://m.dianping.com/shopinfo/G6wN5FG3XAnKsIIY' },
-            { n:'雄記牛肉（梅園店）', d:'濕炒牛肉粿條 · 點評 4.4 · ¥25／人', kw:'雄记牛肉 梅园店', c:'汕头', dp:207, ok:true },
-            { n:'創弟牛肉丸', d:'牛肉丸 · 點評 4.4 · ¥79／人', kw:'创弟牛肉丸', c:'汕头', dp:207, ok:true },
-            { n:'海記豬血湯（龍眼園店）', d:'豬雜豬血湯 · 點評 4.3 · ¥25／人', kw:'海记猪血汤', c:'汕头', dp:207, ok:true }
-          ], cost:{amt:70, per:'person', cat:'food', est:true} },
-        { time:'13:15–14:15', type:'drive', from:'hotelQJ', to:'qingao', km:60.9, osrm:50, est:60, note:'由萬象城／酒店一帶出發，經南澳大橋過島（橋上唔可以停車，過橋收費）' },
-        { time:'14:15–15:30', dur:'約 1 小時 15 分', type:'sight', place:'qingao', title:'青澳灣 — 沙灘慢慢行、坐低飲嘢', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'15:30–16:15', dur:'約 45 分鐘', type:'sight', place:'tropicSquare', title:'北回歸線廣場 ＋ 自然之門（同一園區）', also:'gate', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'16:15–16:35', type:'drive', from:'gate', to:'hotelNA', km:14.5, osrm:15, est:20 },
-        { time:'16:35', type:'hotel', place:'hotelNA', title:'入住 雅斯特國際酒店（汕頭南澳島店）— 休息', note:'泊車安排請向酒店確認。', cost:{amt:450, per:'room', cat:'hotel', est:true} },
-        { time:'18:30–20:00', type:'meal', title:'🍽 晚餐：後宅鎮海鮮（酒店附近）', note:'南澳冇餐廳上點評必吃榜；海鮮按斤計，落單前問清價錢同做法，或請酒店前台推介。', picks:[
+            { n:'丹霞阿弟鵝肉店（丹霞莊中區店）', d:'滷鵝熟食 · 丹霞南街丹霞莊中區 40 棟底層 · ¥21／人', kw:'丹霞阿弟鹅肉店', c:'汕头', dp:207, r:'4.1', url:'https://m.dianping.com/shopinfo/G1GYMBjvNG4QFCD7' },
+            { n:'如如糯米鋪（總店）', d:'🍡 糯米甜品 · 丹霞莊西區 36 幢 106 號 · ¥14／人', kw:'如如糯米铺', c:'汕头', dp:207, r:'4.0', url:'https://m.dianping.com/shopinfo/G6wN5FG3XAnKsIIY' }
+          ], cost:{amt:45, per:'person', cat:'food', est:true} },
+        { time:'12:30–13:45', type:'free', title:'☕ 自由時間：行萬象城／飲杯嘢（密室 14:00 先開門）', note:'唔想等可以喺萬象城行吓，或者返全季大堂坐（已退房，車可泊酒店）。' },
+        { time:'13:45–14:00', type:'free', title:'🚗 去大師時刻（金砂東路國際商業大廈 2 棟 29 樓，距蘇寧廣場約 1.2 km）', note:'泊大廈停車場（位置以高德為準）。' },
+        { time:'14:00–16:00', dur:'約 2 小時', type:'sight', title:'🎭 密室逃脫：大師時刻·TIMING 原創機械密室（6 人一場）', note:'大眾點評 <b>4.8 分（1,471 條評價）</b>、汕頭密室好評榜第 1 名；營業 <b>14:00–22:30</b>；人均約 ¥72。有 4 個主題可訂，例如「微恐｜扎支嘴」120 分鐘、4 人開場最多 7 人、¥88／人（截圖時價錢）；店舖頁面寫「滿 5 免 1」（條款未核實，落單前問清）。<br><b>要 book</b>：12/25 聖誕節，今日就喺點評「預訂」揀 12/25 <b>14:00 開場</b>嘅場次（每個主題開場時間唔同；如果冇 14:00，揀最早一場，之後南澳行程順延）。行李放車尾。',
+          picks:[ { n:'大師時刻·TIMING 原創機械密室', d:'金砂東路國際商業大廈 2 棟 29 樓 · 14:00–22:30 · 4 人開場、最多 7 人', kw:'大师时刻 TIMING 原创机械密室', c:'汕头', dp:207, r:'4.8', url:'https://m.dianping.com/shopshare/l5X309LM1puYVAm1' } ], cost:{amt:88, per:'person', cat:'fun', est:true} },
+        { time:'16:00–16:40', type:'drive', from:'hotelQJ', to:'csw', km:32.2, osrm:26, est:40, note:'由金砂東路出發（距離同全季差唔多，用全季計）；經南澳大橋過島，過橋收費' },
+        { time:'16:45–17:30', dur:'約 45 分鐘', type:'sight', place:'csw', title:'🌅 長山尾燈塔 ＋ 南澳大橋 — 睇日落', also:'nanaoBridge', note:'12 月日落約 17:45，啱啱好喺燈塔睇大橋日落。', cost:{amt:0, per:'person', cat:'ticket'} },
+        { time:'17:30–17:45', type:'drive', from:'csw', to:'hotelNA', km:11.6, osrm:11, est:15 },
+        { time:'17:45', type:'hotel', place:'hotelNA', title:'入住 雅斯特國際酒店（汕頭南澳島店）', note:'泊車安排請向酒店確認。', cost:{amt:450, per:'room', cat:'hotel', est:true} },
+        { time:'18:45–20:15', type:'meal', title:'🍽 晚餐：後宅鎮海鮮（酒店附近）', note:'南澳冇餐廳上點評必吃榜；海鮮按斤計，落單前問清價錢同做法，或請酒店前台推介。', picks:[
             { n:'後宅鎮海鮮（自己揀）', d:'喺點評搜「南澳 後宅 海鮮」睇最新評分', kw:'南澳 后宅 海鲜', c:'汕头', dp:207 }
           ], cost:{amt:120, per:'person', cat:'food', est:true} }
       ],
-      route:['hotelQJ','oldtown','smallpark','nanaoBridge','qingao','tropicSquare','gate','hotelNA'] },
+      route:['hotelQJ','oldtown','smallpark','nanaoBridge','csw','hotelNA'] },
 
     D3: { n:3, date:'2026-12-26', label:'12/26（六）', color:'#b5473a', area:'南澳 → 潮州 → 揭陽',
-      title:'Day 3 · 長山尾燈塔 → 潮州隱香堂香道 DIY → 古城（滷鵝、糖水、打冷）→ 揭陽按摩', summary:'09:00 先出發（瞓夠先走），順路停長山尾燈塔，之後直入潮州。車泊西湖一帶，全日步行：11:00 隱香堂香道手作 DIY，午餐食滷鵝、下晝食糖水、晚餐食打冷，夜晚揸車去揭陽入住，再去沖腳按摩。',
-      note:'<b>✂ 鬆動版：</b>刪咗龍泉岩（喺汕頭兜路，來回要多約 1 小時車）、青龍古廟、潮州西湖（只用嚟泊車）。潮州部分由 5 個鐘加到成日，中間有茶館同糖水位抖。<br><b>🏺 改動：</b>韓文公祠改為隱香堂文化藝術坊<b>非遺香道手工 DIY</b>（點評 4.8；少睇一個古建築，多一樣自己動手嘅體驗）。<br><b>自駕安排：</b>由南澳直接揸去西湖一帶泊車，之後全程步行，食完打冷先返去取車。<br><b>食店資料：</b>滷鵝、糖水、打冷店唔喺點評必吃榜，資料來自遊記／網上文章 <span class="vb est">未核實</span>；部分文章有推廣性質，出發前喺點評睇最新評價同營業時間。',
+      title:'Day 3 · 青澳灣 → 潮州（滷鵝、隱香堂香道 DIY、糖水、打冷）→ 揭陽按摩', summary:'朝早先去青澳灣同北回歸線廣場（離酒店約 15 分鐘），10:20 出發去潮州。車泊西湖一帶，全日步行：午餐滷鵝、13:00 隱香堂香道 DIY、廣濟橋、糖水、開元寺，晚餐打冷，夜晚揸車去揭陽入住，再去沖腳按摩。',
+      note:'<b>✂ 鬆動版：</b>刪咗龍泉岩（喺汕頭兜路，來回要多約 1 小時車）、青龍古廟、潮州西湖（只用嚟泊車）。潮州部分由 5 個鐘加到成日，中間有茶館同糖水位抖。<br><b>🏺 改動：</b>韓文公祠改為隱香堂文化藝術坊<b>非遺香道手工 DIY</b>（點評 4.8；少睇一個古建築，多一樣自己動手嘅體驗）。<br><b>✎ 青澳灣：</b>因為密室改咗下晝，青澳灣同北回歸線廣場搬咗嚟今朝。<br><b>自駕安排：</b>由南澳直接揸去西湖一帶泊車，之後全程步行，食完打冷先返去取車。<br><b>食店資料：</b>滷鵝、糖水、打冷店唔喺點評必吃榜，資料來自遊記／網上文章 <span class="vb est">未核實</span>；部分文章有推廣性質，出發前喺點評睇最新評價同營業時間。',
       items:[
-        { time:'08:00–09:00', type:'car', place:'hotelNA', title:'🚙 酒店早餐、退房，行李上車', note:'早餐開餐時間請向酒店確認。' },
-        { time:'09:00–09:15', type:'drive', from:'hotelNA', to:'csw', km:11.6, osrm:11, est:15 },
-        { time:'09:15–09:45', dur:'約 30 分鐘', type:'sight', place:'csw', title:'長山尾燈塔 ＋ 南澳大橋景觀（順路影相）', also:'nanaoBridge', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'09:45–10:45', type:'drive', from:'csw', to:'westlake', km:55.8, osrm:48, est:60, note:'經南澳大橋返大陸（過橋收費）直入潮州，泊西湖公園一帶停車場（之後全程步行，停車場位置以高德為準）' },
-        { time:'10:45–11:00', type:'walk', title:'步行去隱香堂（太平路 230 號，距牌坊街約 310 m）' },
-        { time:'11:00–12:15', dur:'約 1 小時 15 分', type:'sight', title:'🪷 隱香堂文化藝術坊 · 非遺香道手工 DIY（代替韓文公祠）', note:'大眾點評 <b>4.8 分（381 條評價）</b>、潮州 DIY 手工坊好評榜第 1 名；營業 10:00–20:30，有免費停車；人均約 ¥148。做嘅係<b>香道</b>：香牌、香珠、香粉（唔係手拉壺）。<br>點評團購（截圖時價錢）：香牌香珠 ¥158、非遺香牌香粉 ¥173（標明「免預約」）、香牌香珠手工體驗 ¥185。<br><b>6 人建議前一日喺點評「在線諮詢」或打電話留位</b>，問清每個項目要幾耐、做好可唔可以即日帶走。',
-          picks:[ { n:'隱香堂文化藝術坊·手工 DIY', d:'太平路 230 號 · 10:00–20:30 · 人均 ¥148', kw:'隐香堂文化艺术坊', c:'潮州', dp:221, r:'4.8' } ], cost:{amt:160, per:'person', cat:'fun', est:true} },
-        { time:'12:15–13:15', dur:'約 1 小時', type:'meal', title:'🍽 午餐：潮州滷鵝（滷味）', note:'6 個人可以叫兩份鵝肉拼盤（鵝肉、鵝肝、鵝頭、鵝腸）配白粥。',
+        { time:'07:45–08:30', type:'car', place:'hotelNA', title:'🚙 酒店早餐、退房，行李上車', note:'早餐開餐時間請向酒店確認。' },
+        { time:'08:30–08:50', type:'drive', from:'hotelNA', to:'qingao', km:16.4, osrm:15, est:20 },
+        { time:'08:50–09:50', dur:'約 1 小時', type:'sight', place:'qingao', title:'青澳灣 — 朝早沙灘慢慢行', cost:{amt:0, per:'person', cat:'ticket'} },
+        { time:'09:50–10:20', dur:'約 30 分鐘', type:'sight', place:'tropicSquare', title:'北回歸線廣場 ＋ 自然之門（同一園區）', also:'gate', cost:{amt:0, per:'person', cat:'ticket'} },
+        { time:'10:20–11:40', type:'drive', from:'gate', to:'westlake', km:81.6, osrm:70, est:80, note:'經南澳大橋返大陸（過橋收費）直入潮州，泊西湖公園一帶停車場（之後全程步行，停車場位置以高德為準）' },
+        { time:'11:45–12:45', dur:'約 1 小時', type:'meal', title:'🍽 午餐：潮州滷鵝（滷味）', note:'6 個人可以叫兩份鵝肉拼盤（鵝肉、鵝肝、鵝頭、鵝腸）配白粥。',
           picks:[
             { n:'溪口劉卜鵝肉店', d:'上西平路與開元路交界 · 離古城約 500 m · 甜口滷鵝，飯市排隊（攜程遊記）', kw:'溪口刘卜鹅肉店', c:'潮州', dp:221 },
             { n:'祥木記（古城鎮海樓店）', d:'1935 年老字號 · 招牌滷水粉鵝肝（網上文章，有推廣性質）', kw:'祥木记 卤鹅', c:'潮州', dp:221 },
             { n:'鹵鵝先生（古城店）', d:'攜程點評 5 分 · 堂食免費單叢茶同白粥', kw:'卤鹅先生 古城店', c:'潮州', dp:221 },
             { n:'後備：有味道魚生·砂鍋粥（牌坊街店）', d:'點評必吃榜 4.8 · 唔食滷鵝就揀呢間', kw:'有味道鱼生 牌坊街', c:'潮州', dp:221, ok:true }
           ], cost:{amt:80, per:'person', cat:'food', est:true} },
-        { time:'13:15–13:30', type:'walk', title:'步行去廣濟門（廣濟橋西岸橋頭）' },
-        { time:'13:30–14:30', dur:'約 1 小時', type:'sight', place:'guangji', title:'廣濟橋（由西岸行出去再行返）', cost:{amt:20, per:'person', cat:'ticket'} },
-        { time:'14:30–15:15', dur:'約 45 分鐘', type:'meal', place:'paifang', title:'牌坊街慢慢行 ＋ 🍧 潮州糖水',
+        { time:'12:45–13:00', type:'walk', title:'步行去隱香堂（太平路 230 號，距牌坊街約 310 m）' },
+        { time:'13:00–14:15', dur:'約 1 小時 15 分', type:'sight', title:'🪷 隱香堂文化藝術坊 · 非遺香道手工 DIY（代替韓文公祠）', note:'大眾點評 <b>4.8 分（381 條評價）</b>、潮州 DIY 手工坊好評榜第 1 名；營業 10:00–20:30，有免費停車；人均約 ¥148。做嘅係<b>香道</b>：香牌、香珠、香粉（唔係手拉壺）。<br>點評團購（截圖時價錢）：香牌香珠 ¥158、非遺香牌香粉 ¥173（標明「免預約」）、香牌香珠手工體驗 ¥185。<br><b>6 人建議前一日喺點評「在線諮詢」或打電話留位</b>，問清每個項目要幾耐、做好可唔可以即日帶走。',
+          picks:[ { n:'隱香堂文化藝術坊·手工 DIY', d:'太平路 230 號 · 10:00–20:30 · 人均 ¥148', kw:'隐香堂文化艺术坊', c:'潮州', dp:221, r:'4.8' } ], cost:{amt:160, per:'person', cat:'fun', est:true} },
+        { time:'14:15–14:30', type:'walk', title:'步行去廣濟門（廣濟橋西岸橋頭）' },
+        { time:'14:30–15:30', dur:'約 1 小時', type:'sight', place:'guangji', title:'廣濟橋（由西岸行出去再行返）', cost:{amt:20, per:'person', cat:'ticket'} },
+        { time:'15:30–16:15', dur:'約 45 分鐘', type:'meal', place:'paifang', title:'牌坊街慢慢行 ＋ 🍧 潮州糖水',
           picks:[
             { n:'潮盛老魏記杏仁茶', d:'杏仁茶、芝麻茶 · 西馬路 34 號 · 牌坊街城區 · ¥16／人', kw:'潮盛老魏记杏仁茶', c:'潮州', dp:221, r:'4.6', url:'https://m.dianping.com/shopinfo/k5hdI5NJtbohlIj0' },
             { n:'胡榮泉鴨母捻（牌坊街店）', d:'太平路 136–144 號 · 1911 年創辦 · 鴨母捻（綠豆、紅豆沙、芋泥、芝麻餡）', kw:'胡荣泉 鸭母捻', c:'潮州', dp:221 },
             { n:'開元厝甜頭甜品', d:'開元路小巷 · 街坊潮式甜湯，可能要排隊（網上攻略）', kw:'开元厝甜头甜品', c:'潮州', dp:221 },
             { n:'李記甜湯', d:'開元路 36 號 · 可加番薯、芋頭（網上攻略）', kw:'李记甜汤 开元路', c:'潮州', dp:221 }
           ], cost:{amt:25, per:'person', cat:'food', est:true} },
-        { time:'15:15–16:00', dur:'約 45 分鐘', type:'sight', place:'kaiyuan', title:'開元寺', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'16:00–17:30', dur:'約 1.5 小時', type:'sight', place:'gucheng', title:'潮州古城（甲第巷、義興甲巷）＋ 工夫茶館坐低抖', note:'唔使趕，行攰就入茶館飲單叢。', cost:{amt:40, per:'person', cat:'food', est:true} },
+        { time:'16:15–17:00', dur:'約 45 分鐘', type:'sight', place:'kaiyuan', title:'開元寺', cost:{amt:0, per:'person', cat:'ticket'} },
+        { time:'17:00–17:45', dur:'約 45 分鐘', type:'sight', place:'gucheng', title:'潮州古城（甲第巷、義興甲巷）＋ 工夫茶館坐低抖', note:'唔使趕，行攰就入茶館飲單叢。', cost:{amt:40, per:'person', cat:'food', est:true} },
         { time:'17:45–19:15', dur:'約 1.5 小時', type:'meal', title:'🍽 晚餐：潮州打冷（白粥 ＋ 滷水、雜鹹、凍魚、生醃）',
           note:'潮汕人叫「夜糜」：冷盤自己揀、熱菜現點，配白粥或砂鍋粥。<br>🌉 <b>可選</b>：廣濟橋夜晚有燈光秀（只可以喺江邊睇）。舊資料（2021）週五至週日 20:00、21:00 各一場，約 16 分鐘，<span class="vb na">2026 場次未核實</span>；想睇就 20:00 睇完先去揭陽，按摩改 21:30。',
           picks:[
@@ -288,7 +283,7 @@ window.TRIP = {
             { n:'印象足道', d:'東山片區 · 高德 4.4（搜尋結果）', kw:'印象足道 揭阳', c:'揭阳', dp:222 }
           ], cost:{amt:160, per:'person', cat:'fun', est:true} }
       ],
-      route:['hotelNA','csw','nanaoBridge','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY'] },
+      route:['hotelNA','qingao','tropicSquare','gate','nanaoBridge','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY'] },
 
     D4: { n:4, date:'2026-12-27', label:'12/27（日）', color:'#7a5aa6', area:'揭陽 → 香港',
       title:'Day 4 · 揭陽古城 → 潮汕站 → D663 深圳北 → 地鐵過關返港', summary:'瞓遲少少，09:15 連行李出發，行揭陽古城、學宮（11:30 午休前）、進賢門，食完午餐 14:30 前喺潮汕站還車，搭 D663 16:33 去深圳北（18:23），轉地鐵 4 號線去福田口岸過關，東鐵綫返香港。',
@@ -412,8 +407,8 @@ window.TRIP = {
       { when:'12/25（五）07:20', what:'🚕 司機 1 人搭滴滴去門店（其他人喺酒店退房等）', where:'广东省汕头市龙湖区新津街道南方商贸广场管理处', note:'門店 08:00 開門；座標未核實，喺飛豬「地圖指引」睇距離。' },
       { when:'12/25（五）08:00–08:30', what:'🚙 自行到門店取車（租期開始）', where:'馬達租車 · 南方商貿廣場', note:'帶回鄉證 + 內地駕照／12123 電子駕照；驗車影相，問清油量政策、尾箱放唔放到 6 個喼、潮汕站收車安排，簽合同。' },
       { when:'12/25（五）08:30–08:50', what:'🚗 揸返全季酒店接人上行李', where:'全季酒店（免費泊車）', note:'門店去酒店距離未核實。' },
-      { when:'12/25（五）', what:'自駕：汕頭老城 → 密室 → 南澳島', where:'約 90 km（估算）', note:'晚上住南澳雅斯特（泊車請向酒店確認）。' },
-      { when:'12/26（六）', what:'自駕：南澳 → 潮州 → 揭陽', where:'約 100 km', note:'潮州泊西湖一帶；晚上泊揭陽亞朵（免費），去按摩用滴滴。' },
+      { when:'12/25（五）', what:'自駕：汕頭老城 → 丹霞莊午餐 → 密室 → 長山尾 → 南澳', where:'約 60 km（估算）', note:'晚上住南澳雅斯特（泊車請向酒店確認）。' },
+      { when:'12/26（六）', what:'自駕：青澳灣 → 潮州 → 揭陽', where:'約 130 km', note:'潮州泊西湖一帶；晚上泊揭陽亞朵（免費），去按摩用滴滴。' },
       { when:'12/27（日）09:15', what:'連行李出發', where:'揭陽古城 → 潮汕站', note:'約 40 km；13:30 出發前聯絡門店約收車位置。' },
       { when:'12/27（日）14:10–14:30', what:'🚙 還車：上門收車（租期結束 14:30）', where:'潮汕站', note:'同職員驗車影相；發票喺還車時索取。' }
     ],
@@ -451,12 +446,12 @@ window.TRIP = {
     { day:'Day 1 夜', name:'海记猪血汤（龙眼园店）', area:'汕頭 龍眼南路', dish:'豬雜豬血湯（76 人推薦）', dp:'4.3 · 連續 6 年上榜', cost:'¥25／人', v:'ok', city:207 },
     { day:'Day 1 夜／Day 2 早', name:'小吴肠粉', area:'汕頭 龍眼南路', dish:'豬肉海鮮蛋腸粉（2,244 人推薦）', dp:'4.2 · 連續 9 年上榜', cost:'¥15／人', v:'ok', city:207, note:'夜宵定早餐都啱，出發前喺點評睇營業時間。' },
     { day:'Day 2 午', name:'丹霞阿弟鹅肉店（丹霞庄中区店）', area:'汕頭 丹霞莊中區（萬象城／蘇寧廣場）', dish:'滷鵝熟食', dp:'4.1（你揀）', cost:'¥21／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/G1GYMBjvNG4QFCD7' },
-    { day:'Day 2 午', name:'阿坤手槌牛肉丸·牛肉火锅（平东一街店）', area:'汕頭 平東一街 17 號（東方公園）', dish:'手槌牛肉丸、潮汕牛肉火鍋', dp:'4.6（你揀）', cost:'¥93／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/H5zYKRD6FLfYDPRI' },
+    { day:'Day 2 午（後備）', name:'阿坤手槌牛肉丸·牛肉火锅（平东一街店）', area:'汕頭 平東一街 17 號（東方公園）', dish:'手槌牛肉丸、潮汕牛肉火鍋', dp:'4.6（你揀）', cost:'¥93／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/H5zYKRD6FLfYDPRI' },
     { day:'Day 2 午 · 甜品', name:'如如糯米铺（总店）', area:'汕頭 丹霞莊西區 36 幢（萬象城／蘇寧廣場）', dish:'糯米甜品', dp:'4.0（你揀）', cost:'¥14／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/G6wN5FG3XAnKsIIY' },
     { day:'Day 2 早', name:'侗平肠粉（同平路店）', area:'汕頭 小公園商圈', dish:'全家福腸粉（137 人推薦）', dp:'4.3 · 連續 2 年上榜', cost:'¥15／人', v:'ok', city:207 },
     { day:'Day 2 早（如已開門）', name:'松英汫洲蚝仔粥（小公园店）', area:'汕頭 小公園商圈', dish:'招牌蠔仔烙、蠔仔粥（54 人推薦）', dp:'4.4 · 2026 新上榜', cost:'¥65／人', v:'ok', city:207 },
     { day:'Day 2 早', place:'laomagong', name:'老媽宮粽球', area:'汕頭 小公園', dish:'鹹甜粽球（老字號，唔喺必吃榜）', dp:'—', cost:'約 ¥12／隻（遊記）', v:'est' },
-    { day:'Day 2 午', name:'雄记牛肉 ／ 创弟牛肉丸 ／ 海记猪血汤', area:'汕頭 龍眼南路（密室附近）', dish:'Day 1 夜宵冇食到嘅補返', dp:'見上面 Day 1', cost:'¥25–79／人', v:'ok', search:'龙眼南路 美食' },
+    { day:'Day 1 夜（後備）', name:'雄记牛肉 ／ 创弟牛肉丸 ／ 海记猪血汤', area:'汕頭 龍眼南路（密室附近）', dish:'Day 1 夜宵冇食到嘅補返', dp:'見上面 Day 1', cost:'¥25–79／人', v:'ok', search:'龙眼南路 美食' },
     { day:'Day 2 晚', name:'後宅鎮海鮮小炒', area:'南澳 後宅鎮（酒店附近）', dish:'清蒸／薑蔥海鮮、紫菜、海膽炒飯', dp:'南澳冇店上必吃榜', cost:'人均約 ¥90–150（估算）', v:'est', note:'可請酒店前台推介；喺點評搜「南澳 後宅 海鮮」睇最新評價。', search:'后宅 海鲜' },
     { day:'Day 3 午 · 滷鵝', name:'溪口刘卜鹅肉店', area:'潮州 上西平路／開元路口（古城約 500 m）', dish:'甜口滷鵝、鵝肉拼盤', dp:'— （攜程遊記：飯市排隊）', cost:'未有資料', v:'est', city:221 },
     { day:'Day 3 午 · 滷鵝', name:'祥木记 卤鹅', area:'潮州 古城鎮海樓一帶', dish:'滷水粉鵝肝（1935 年老字號）', dp:'— （網上文章，有推廣性質）', cost:'未有資料', v:'est', city:221 },
@@ -496,7 +491,7 @@ window.TRIP = {
     { key:'food', cat:'food', label:'餐飲（每人每日約 ¥300 × 4 日）', amt:1200, per:'person', v:'est' },
     { key:'tickets', cat:'ticket', label:'景點門票（廣濟橋 ¥20 等）', amt:30, per:'person', v:'est' },
     { key:'diy', cat:'fun', label:'隱香堂香道 DIY（Day 3，團購 ¥158–185）', amt:160, per:'person', v:'est' },
-    { key:'escape', cat:'fun', label:'密室逃脫 1 場（Day 2）', amt:90, per:'person', v:'est' },
+    { key:'escape', cat:'fun', label:'密室：大師時刻·TIMING（Day 2 14:00，¥88／人起）', amt:88, per:'person', v:'est' },
     { key:'massage', cat:'fun', label:'沖腳／按摩 70–90 分鐘（Day 3）', amt:160, per:'person', v:'est' },
     { key:'misc', cat:'misc', label:'手信、茶葉、雜費', amt:300, per:'person', v:'est' }
   ],
@@ -518,7 +513,7 @@ window.TRIP = {
     '<b>預約：</b>隱香堂香道 DIY 建議預約 6 人（12/26 11:00，點評在線諮詢）；揭陽學宮中午有午休、週一閉館。',
     '<b>支付：</b>AlipayHK／WeChat Pay 為主，帶少量人民幣現金。',
     '<b>網絡：</b>內地上 Google／WhatsApp 要用香港 SIM 漫遊或 eSIM；地圖建議用高德（本頁導航掣已用 WGS-84 座標轉換）。',
-    '<b>密室／按摩：</b>密室要喺點評／美團預約 6 人場次（12/25 聖誕節，早啲 book）；按摩入門前問清套餐、時長同價錢，正規足療店一般有價目表。兩樣都係估算價。',
+    '<b>密室／按摩：</b>大師時刻密室 14:00 先開門，喺點評「預訂」book 12/25 14:00 場（6 人）；按摩入門前問清套餐、時長同價錢，正規足療店一般有價目表。兩樣都係估算價。',
     '<b>租車：</b>飛豬訂單 <b>12/25 08:00 前免費取消</b>；取車要司機本人帶回鄉證 + 內地駕照（或 12123 電子駕照）。',
     '<b>手信入境：</b>肉類製品（包括牛肉丸）帶返香港有限制，出發前查清海關／漁護署規定。'
   ],
