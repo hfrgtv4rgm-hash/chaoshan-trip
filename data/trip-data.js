@@ -18,7 +18,7 @@ window.TRIP = {
     startDate: '2026-12-23',
     endDate: '2026-12-27',
     defaultTravellers: 6,
-    dataVersion: 10,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
+    dataVersion: 11,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
     fxHKDperCNY: 1.09,      // ≈ 匯率，可喺「預算」頁修改
     researchedOn: '2026-11-24',
     storagePrefix: 'stc:'   // localStorage 前綴，避免同 Hokkaido 版互相覆蓋
@@ -189,7 +189,7 @@ window.TRIP = {
         { time:'17:15–18:07', dur:'約 50 分鐘', type:'free', place:'xjk', title:'香港西九龍站 — 過關、候車', note:'開車前最少 45 分鐘到站（17:20 前）。' },
         { time:'18:07–21:03', dur:'2 小時 56 分', type:'rail', title:'G6578　香港西九龍 → 汕頭', note:'二等座 ¥223 ／一等座 ¥357（12306，2026-11-24 查證）。中途停潮汕站 20:36，<b>唔好喺潮汕落車</b>。車票 12/10 開售。後備：G6398 19:20 → 22:03。', cost:{amt:223, per:'person', cat:'rail'}, link:'#trains' },
         { time:'21:03–21:30', type:'drive', from:'stStation', to:'hotelQJ', km:7.0, osrm:8, est:15, note:'6 人 + 行李：叫兩架滴滴（或一架「6 座」+ 一架普通車）；未取車' },
-        { time:'21:30–21:50', type:'hotel', place:'hotelQJ', title:'入住 全季酒店（汕頭龍眼南路萬象城店）', cost:{amt:350, per:'room', cat:'hotel', est:true} },
+        { time:'21:30–21:50', type:'hotel', place:'hotelQJ', title:'入住 全季酒店（汕頭龍眼南路萬象城店）', note:'<b>已訂（高德）</b>：高級大床房，<b>唔包早餐</b>；15:00 後入住，12/25 12:00 前退房。前台報入住人姓名即可。每間最多 2 位成人，6 人要 3 間。', cost:{amt:350, per:'room', cat:'hotel', est:true} },
         { time:'21:50–22:00', type:'walk', title:'步行約 850 m 去龍眼南路美食街' },
         { time:'22:00–23:30', dur:'約 1.5 小時', type:'sight', place:'longyan', title:'龍眼南路美食街 — 夜宵', note:'點評必吃榜就喺附近，6 個人可以分兩三間試。營業時間出發前喺點評睇。', picks:[
             { n:'拜蟹咖chill', d:'生醃膏蟹、砂鍋粥 · 點評 4.6 · ¥91／人', kw:'拜蟹咖chill', c:'汕头', dp:207, ok:true },
@@ -228,7 +228,7 @@ window.TRIP = {
         { time:'16:00–16:40', type:'drive', from:'hotelQJ', to:'csw', km:32.2, osrm:26, est:40, note:'由金砂東路出發（距離同全季差唔多，用全季計）；經南澳大橋過島，過橋收費' },
         { time:'16:45–17:30', dur:'約 45 分鐘', type:'sight', place:'csw', title:'🌅 長山尾燈塔 ＋ 南澳大橋 — 睇日落', also:'nanaoBridge', note:'12 月日落約 17:45，啱啱好喺燈塔睇大橋日落。', cost:{amt:0, per:'person', cat:'ticket'} },
         { time:'17:30–17:45', type:'drive', from:'csw', to:'hotelNA', km:11.6, osrm:11, est:15 },
-        { time:'17:45', type:'hotel', place:'hotelNA', title:'入住 雅斯特國際酒店（汕頭南澳島店）', note:'泊車安排請向酒店確認。', cost:{amt:450, per:'room', cat:'hotel', est:true} },
+        { time:'17:45', type:'hotel', place:'hotelNA', title:'入住 雅斯特國際酒店（汕頭南澳島店）', note:'<b>已訂（Trip.com）</b>：高級大床房，<b>包 12/26 早餐（每房 2 位）</b>；另送「陸元·日咖夜酒」飲品兌換券每日 2 份、藝嘉旅拍兌換券 1 份。14:00 後入住。泊車安排請向酒店確認。', cost:{amt:381, per:'room', cat:'hotel'} },
         { time:'18:45–20:15', type:'meal', title:'🍽 晚餐：後宅鎮海鮮（酒店附近）', note:'南澳冇餐廳上點評必吃榜；海鮮按斤計，落單前問清價錢同做法，或請酒店前台推介。', picks:[
             { n:'後宅鎮海鮮（自己揀）', d:'喺點評搜「南澳 後宅 海鮮」睇最新評分', kw:'南澳 后宅 海鲜', c:'汕头', dp:207 }
           ], cost:{amt:120, per:'person', cat:'food', est:true} }
@@ -239,7 +239,7 @@ window.TRIP = {
       title:'Day 3 · 青澳灣 → 潮州（滷鵝、隱香堂香道 DIY、糖水、打冷）→ 揭陽按摩', summary:'朝早先去青澳灣同北回歸線廣場（離酒店約 15 分鐘），10:20 出發去潮州。車泊西湖一帶，全日步行：午餐滷鵝、13:00 隱香堂香道 DIY、廣濟橋、糖水、開元寺，晚餐打冷，夜晚揸車去揭陽入住，再去沖腳按摩。',
       note:'<b>✂ 鬆動版：</b>刪咗龍泉岩（喺汕頭兜路，來回要多約 1 小時車）、青龍古廟、潮州西湖（只用嚟泊車）。潮州部分由 5 個鐘加到成日，中間有茶館同糖水位抖。<br><b>🏺 改動：</b>韓文公祠改為隱香堂文化藝術坊<b>非遺香道手工 DIY</b>（點評 4.8；少睇一個古建築，多一樣自己動手嘅體驗）。<br><b>✎ 青澳灣：</b>因為密室改咗下晝，青澳灣同北回歸線廣場搬咗嚟今朝。<br><b>自駕安排：</b>由南澳直接揸去西湖一帶泊車，之後全程步行，食完打冷先返去取車。<br><b>食店資料：</b>滷鵝、糖水、打冷店唔喺點評必吃榜，資料來自遊記／網上文章 <span class="vb est">未核實</span>；部分文章有推廣性質，出發前喺點評睇最新評價同營業時間。',
       items:[
-        { time:'07:45–08:30', type:'car', place:'hotelNA', title:'🚙 酒店早餐、退房，行李上車', note:'早餐開餐時間請向酒店確認。' },
+        { time:'07:45–08:30', type:'car', place:'hotelNA', title:'🚙 酒店早餐、退房，行李上車', note:'訂單已包早餐（每房 2 位）。開餐時間請向酒店確認；12:00 前退房。' },
         { time:'08:30–08:50', type:'drive', from:'hotelNA', to:'qingao', km:16.4, osrm:15, est:20 },
         { time:'08:50–09:50', dur:'約 1 小時', type:'sight', place:'qingao', title:'青澳灣 — 朝早沙灘慢慢行', cost:{amt:0, per:'person', cat:'ticket'} },
         { time:'09:50–10:20', dur:'約 30 分鐘', type:'sight', place:'tropicSquare', title:'北回歸線廣場 ＋ 自然之門（同一園區）', also:'gate', cost:{amt:0, per:'person', cat:'ticket'} },
@@ -275,7 +275,7 @@ window.TRIP = {
         { time:'19:15–19:30', type:'walk', title:'步行返西湖停車場取車' },
         { time:'19:30–20:10', type:'drive', from:'westlake', to:'hotelJY', km:31.9, osrm:27, est:40, note:'自駕去揭陽酒店' },
         { time:'20:10', type:'car', place:'hotelJY', title:'🅿 泊車：揭陽亞朵免費泊車過夜' },
-        { time:'20:10', type:'hotel', place:'hotelJY', title:'入住 揭陽榕城揭陽樓亞朵酒店', cost:{amt:400, per:'room', cat:'hotel', est:true} },
+        { time:'20:10', type:'hotel', place:'hotelJY', title:'入住 揭陽榕城揭陽樓亞朵酒店', note:'<b>已訂（Trip.com）</b>：雅緻大床房，<b>唔包早餐</b>；套餐有<b>深夜粥 1 份</b>（按摩返嚟可以食）同<b>延遲退房至 14:00</b>（視乎房量）。14:00 後入住。', cost:{amt:335, per:'room', cat:'hotel'} },
         { time:'20:45–22:15', dur:'約 1.5 小時', type:'sight', title:'💆 沖腳／按摩（足療 70–90 分鐘）', note:'行咗成日，返酒店放低行李先去。用滴滴去返（6 人叫兩架，唔使再揸車）。6 人要預約同一時段；入門前問清套餐價錢同時長。',
           picks:[
             { n:'心一足道（揭陽店）', d:'仁義路西、建陽路南 源豐綜合樓 · 高德 4.4（搜尋結果）', kw:'心一足道 揭阳店', c:'揭阳', dp:222 },
@@ -289,7 +289,7 @@ window.TRIP = {
       title:'Day 4 · 揭陽古城 → 潮汕站 → D663 深圳北 → 地鐵過關返港', summary:'瞓遲少少，09:15 連行李出發，行揭陽古城、學宮（11:30 午休前）、進賢門，食完午餐 14:30 前喺潮汕站還車，搭 D663 16:33 去深圳北（18:23），轉地鐵 4 號線去福田口岸過關，東鐵綫返香港。',
       note:'<b>✎ 回程（已購票）：</b>12306 顯示 <b>D663 潮汕 16:33 → 深圳北 18:23</b>（二等 ¥135）。本人帳號只顯示自己一張，<b>其餘 5 人請各自喺 12306 確認有票</b>。還車 14:30（租車訂單）→ 開車前有約 2 小時：可以喺站內食嘢休息；想遲啲還車可喺飛豬「修改訂單」延長（費用另計）。深圳北之後全程地鐵，冇班次限制。',
       items:[
-        { time:'08:00–09:00', type:'meal', title:'🍽 酒店早餐', note:'住客評價早餐豐富（攜程）。' },
+        { time:'08:00–09:00', type:'meal', title:'🍽 早餐', note:'<b>訂單唔包早餐</b>：可向前台問加購酒店早餐（價錢未核實），或者早啲出發喺揭陽古城一帶食。' },
         { time:'09:00–09:15', type:'car', place:'hotelJY', title:'🚙 退房，行李上車' },
         { time:'09:15–09:30', type:'drive', from:'hotelJY', to:'jinxian', km:5.8, osrm:6, est:15, note:'自駕（泊進賢門／學宮一帶，停車場位置以高德為準）' },
         { time:'09:30–10:15', dur:'約 45 分鐘', type:'sight', place:'jygucheng', title:'① 揭陽古城 — 騎樓、城隍廟一帶', cost:{amt:0, per:'person', cat:'ticket'} },
@@ -357,18 +357,18 @@ window.TRIP = {
           dist:{'汕頭站':'7.0 km（約 15 分鐘）','龍眼南路美食街':'步行約 850 m','小公園老城':'5.2 km（約 15 分鐘）','南澳大橋（長山尾）':'約 40 km（經老城）'},
           pros:['步行去龍眼南路食夜宵','新酒店、評分高','免費泊車'],
           cons:['經濟型品牌，房間設施比高檔酒店簡單'],
-          cancel:'按房價方案而定（訂房時睇「免費取消」條件）', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/131825137.html'],['華住會官網','https://www.huazhu.com/']] },
+          cancelV:'ok', cancel:'<b>12/23 23:00 前免費取消</b>（高德訂單）；高級大床房、唔包早餐、窗戶較小', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/131825137.html'],['華住會官網','https://www.huazhu.com/']] },
       ] },
     { city:'南澳島', nights:'12/25–26（1 晚）', nightsB:1, rec:'hotelNA', chosen:true,
       reason:'<b>你已揀：雅斯特國際酒店（南澳島店）</b>。2026 年新開、攜程 4.5 分（點評數仲少，只有 58 條）；喺南澳縣城後宅鎮，食飯方便。住島上嘅好處：Day 2 唔使趕 17:30 前離島，可以慢慢行；Day 3 朝早要預多約 1 小時車程返汕頭／潮州。',
       options:[
         { id:'hotelNA', zh:'雅斯特国际酒店(汕头南澳岛店)', en:"Yaste International Hotel Nan'ao Island", lat:23.41023, lng:117.03227,
           rating:'攜程 4.5／5（58 條點評）· 南澳島高檔酒店榜 No.9', ratingV:'ok', opened:'2026 年開業', price:[350,600], room:'有海景房、套房、連通房、親子房（面積未核實）',
-          facilities:'自助早餐、智能客控、兒童樂園、棋牌室、機器人服務、觀景露台；<b>泊車未列明</b>',
+          facilities:'自助早餐、智能客控、兒童樂園、棋牌室、機器人服務、觀景露台；泊車未列明（請向酒店確認）',
           dist:{'北回歸線廣場（Day 2）':'14.5 km（OSRM 約 15 分鐘）','長山尾燈塔（Day 3 第一站）':'11.6 km（OSRM 約 11 分鐘）','潮州西湖停車（經長山尾）':'約 67 km（約 1 小時 15 分）'},
           pros:['新酒店，有海景房','住縣城，晚餐選擇多','Day 2 唔使趕住離島'],
           cons:['點評數少，評分未穩定','Day 3 去潮州要多約 1 小時車程','12/25 聖誕夜（週五）房價可能偏高'],
-          cancel:'按房價方案而定', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/135797548.html']] }
+          cancelV:'ok', cancel:'<b>12/25 18:00 前免費取消</b>，之後不設退款（Trip.com 憑證）；已付 HK$414.15／間（含增值稅）；高級大床房，包 12/26 早餐 2 位', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/135797548.html']] }
       ] },
     { city:'揭陽', nights:'12/26–27（1 晚）', nightsB:1, rec:'hotelJY', chosen:true,
       reason:'<b>你已揀：揭陽樓亞朵酒店</b>。攜程 4.8 分、近 3,000 條點評、揭陽高檔酒店榜第 1，點評一致讚早餐同房間大；有免費泊車，Day 4 去揭陽古城約 15 分鐘、去潮汕站約 40 分鐘。',
@@ -379,7 +379,7 @@ window.TRIP = {
           dist:{'潮汕站':'26.3 km（約 30–40 分鐘）','揭陽南站':'3.7 km','進賢門／學宮':'5.8 km（約 15 分鐘）','潮州西湖':'31 km'},
           pros:['點評數量多、評分穩定','揭陽樓江景區，晚上有夜景','去潮汕站同去古城都唔遠'],
           cons:['唔係步行可到古城（自駕約 15 分鐘）'],
-          cancel:'按房價方案而定', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/118949121.html'],['永安旅遊','https://www.wingontravel.com/hotel/detail-jieyang-118949121/jieyang-rongcheng-jieyang-tower-atour-hotel/'],['亞朵官網','https://www.yaduo.com/']] },
+          cancelV:'ok', cancel:'<b>12/26 12:00 前免費取消</b>，之後不設退款（Trip.com 憑證）；已付 HK$364.58／間（含增值稅）；雅緻大床房，唔包早餐，含深夜粥同延遲退房至 14:00（視乎房量）', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/118949121.html'],['永安旅遊','https://www.wingontravel.com/hotel/detail-jieyang-118949121/jieyang-rongcheng-jieyang-tower-atour-hotel/'],['亞朵官網','https://www.yaduo.com/']] },
       ] }
   ],
 
@@ -479,9 +479,9 @@ window.TRIP = {
     { key:'rail-out', cat:'rail', label:'高鐵去程 G6578 二等座（已購）', amt:223, per:'person', v:'ok' },
     { key:'rail-ret', cat:'rail', label:'回程 D663 潮汕 → 深圳北 二等座（已購）', amt:135, per:'person', v:'ok' },
     { key:'sz-hk', cat:'rail', label:'深圳地鐵 4 號線 + 港鐵東鐵綫（估算）', amt:50, per:'person', v:'est' },
-    { key:'hotel-st', cat:'hotel', label:'汕頭 全季 1 晚（估算）', amt:350, per:'room', v:'est' },
-    { key:'hotel-na', cat:'hotel', label:'南澳 雅斯特 1 晚（估算）', amt:450, per:'room', v:'est' },
-    { key:'hotel-jy', cat:'hotel', label:'揭陽 亞朵 1 晚（估算）', amt:400, per:'room', v:'est' },
+    { key:'hotel-st', cat:'hotel', label:'汕頭 全季 1 晚（已訂；截圖無顯示價錢，估算）', amt:350, per:'room', v:'est' },
+    { key:'hotel-na', cat:'hotel', label:'南澳 雅斯特 1 晚（已付 HK$414.15／間；人民幣按約 0.92 匯率估算）', amt:381, per:'room', v:'ok' },
+    { key:'hotel-jy', cat:'hotel', label:'揭陽 亞朵 1 晚（已付 HK$364.58／間；人民幣按約 0.92 匯率估算）', amt:335, per:'room', v:'ok' },
     { key:'car-order', cat:'local', label:'租車：嵐圖夢想家（飛豬訂單總額，已付）', amt:1163.2, per:'group', v:'ok' },
     { key:'fuel', cat:'local', label:'油費（約 230 km，插電混動）', amt:150, per:'group', v:'est' },
     { key:'toll', cat:'local', label:'南澳大橋過橋費 ×2（2015 年資料）', amt:96, per:'group', v:'est' },
@@ -514,6 +514,7 @@ window.TRIP = {
     '<b>支付：</b>AlipayHK／WeChat Pay 為主，帶少量人民幣現金。',
     '<b>網絡：</b>內地上 Google／WhatsApp 要用香港 SIM 漫遊或 eSIM；地圖建議用高德（本頁導航掣已用 WGS-84 座標轉換）。',
     '<b>密室／按摩：</b>大師時刻密室 14:00 先開門，喺點評「預訂」book 12/25 14:00 場（6 人）；按摩入門前問清套餐、時長同價錢，正規足療店一般有價目表。兩樣都係估算價。',
+    '<b>酒店免費取消期限：</b>全季 <b>12/23 23:00</b>；雅斯特 <b>12/25 18:00</b>；亞朵 <b>12/26 12:00</b>。每間房最多 2 位成人，6 人要 3 間（每對自己訂嘅話，入住前互相確認）。入住憑證同 PIN 碼唔好公開。',
     '<b>租車：</b>飛豬訂單 <b>12/25 08:00 前免費取消</b>；取車要司機本人帶回鄉證 + 內地駕照（或 12123 電子駕照）。',
     '<b>手信入境：</b>肉類製品（包括牛肉丸）帶返香港有限制，出發前查清海關／漁護署規定。'
   ],

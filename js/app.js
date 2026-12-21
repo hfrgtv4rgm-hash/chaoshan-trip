@@ -535,7 +535,7 @@
             '<dt>每晚</dt><dd><span class="price-big">¥' + o.price[0] + '–' + o.price[1] + '</span> ' + VB.est + '<br><span class="mini">≈HK$' + fmt(o.price[0] * state.fx) + '–' + fmt(o.price[1] * state.fx) + '</span></dd>' +
             '<dt>住宿總額</dt><dd>約 ¥' + fmt(mid * nights * rooms) + '（' + nights + ' 晚 × ' + rooms + ' 房，按中位數）</dd>' +
             '<dt>開業</dt><dd>' + esc(o.opened) + '</dd><dt>房間</dt><dd>' + esc(o.room) + '</dd><dt>設施</dt><dd>' + esc(o.facilities) + '</dd>' +
-            '<dt>取消</dt><dd>' + esc(o.cancel) + ' ' + VB.na + '</dd></dl>' +
+            '<dt>取消</dt><dd>' + (o.cancelV === 'ok' ? o.cancel + ' ' + VB.ok : esc(o.cancel) + ' ' + VB.na) + '</dd></dl>' +
             '<table class="dist-table">' + Object.keys(o.dist).map(k => '<tr><td>' + k + '</td><td>' + o.dist[k] + '</td></tr>').join('') + '</table>' +
             '<div class="pc"><div class="p"><div class="h">優點</div><ul>' + o.pros.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div><div class="c"><div class="h">缺點</div><ul>' + o.cons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>' +
             '<div class="btn-row links">' + o.links.map(l => '<a class="link-btn" target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + esc(l[0]) + ' ↗</a>').join('') +
