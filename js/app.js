@@ -82,7 +82,7 @@
     const b = budgetCalc();
     $('#heroStats').innerHTML =
       '<div class="hstat"><div class="num">4天3夜</div><div class="lbl">12/24 晚出發</div></div>' +
-      '<div class="hstat"><div class="num">G6578 / G925</div><div class="lbl">去程 / 回程高鐵（建議）</div></div>' +
+      '<div class="hstat"><div class="num">G6578 / D663</div><div class="lbl">去程 / 回程（已購票）</div></div>' +
       '<div class="hstat"><div class="num"><span class="trav-ctl"><button data-trav="-1" aria-label="減少">−</button><span id="travNum">' + state.trav + '</span>人<button data-trav="1" aria-label="增加">＋</button></span></div><div class="lbl">旅客人數（可改）</div></div>' +
       '<div class="hstat"><div class="num">¥' + fmt(b.total) + '</div><div class="lbl">預算總額（≈HK$' + fmt(b.total * state.fx) + '，大部分為估算）</div></div>';
   }
@@ -177,6 +177,10 @@
      B. 逐日行程（table.itin 同 Hokkaido 一樣嘅欄位）
      ===================================================================== */
   let currentDayIdx = store.get('dayIdx', 0);
+  /* 旅程當日：自動揀返嗰日（行程同地圖） */
+  const todayStr = new Date().toLocaleDateString('en-CA', { timeZone:'Asia/Shanghai' });
+  const todayIdx = dayIds().findIndex(id => dayOf(id).date === todayStr);
+  if (todayIdx >= 0) currentDayIdx = todayIdx;
   function costCell(it){
     if (!it.cost) return '—';
     const c = it.cost;
@@ -291,7 +295,7 @@
   /* =====================================================================
      C. 互動地圖
      ===================================================================== */
-  let map, mapReady = false, mapSel = store.get('mapSel', 'all');
+  let map, mapReady = false, mapSel = todayIdx >= 0 ? dayIds()[todayIdx] : store.get('mapSel', 'all');
   const layerOn = store.get('mapLayers', { hotel:true, station:true, food:true, labels:true });
   const routeCache = {};
   let groups = {};
@@ -414,9 +418,10 @@
     // 高鐵示意線
     const rg = L.layerGroup();
     const xjk = P.xjk;
-    const outTo = P.stStation, retFrom = P.chaoshan;
+    const outTo = P.stStation, retFrom = P.chaoshan, szn = P.szNorth, ft = P.futian;
     L.polyline([[xjk.lat, xjk.lng], [outTo.lat, outTo.lng]], { color:'#d68c45', weight:2.5, dashArray:'10 8', opacity:.9 }).bindTooltip('去程 ' + T.departure.chosen.no + ' 西九龍 ' + T.departure.chosen.dep + ' → 汕頭 ' + T.departure.chosen.arr + '（示意）', { sticky:true }).addTo(rg);
-    L.polyline([[retFrom.lat, retFrom.lng], [xjk.lat, xjk.lng]], { color:'#7a5aa6', weight:2.5, dashArray:'10 8', opacity:.9 }).bindTooltip('回程 G925 潮汕 15:55 → 西九龍 18:17（示意）', { sticky:true }).addTo(rg);
+    L.polyline([[retFrom.lat, retFrom.lng], [szn.lat, szn.lng]], { color:'#7a5aa6', weight:2.5, dashArray:'10 8', opacity:.9 }).bindTooltip('回程 D663 潮汕 16:33 → 深圳北 18:23（示意）', { sticky:true }).addTo(rg);
+    L.polyline([[szn.lat, szn.lng], [ft.lat, ft.lng]], { color:'#7a5aa6', weight:2, dashArray:'3 6', opacity:.9 }).bindTooltip('地鐵 4 號線 深圳北 → 福田口岸（約 25 分鐘，示意）', { sticky:true }).addTo(rg);
     groups.rail = rg;
     applyMapSel(false, bounds);
   }
@@ -455,7 +460,7 @@
         html += '<div class="leg-item"><span class="num-pin" style="background:' + d.color + '">' + d.n + '</span><div><div class="nm" data-mapsel="' + id + '">' + esc(d.title) + '</div><div class="lg">' + d.label + '　🚗 約 ' + Math.round(km) + ' km · 約 ' + hm(mins) + '</div></div></div>';
       });
       html += '<div class="leg-item"><span class="num-pin" style="background:#d68c45">🚄</span><div><div class="nm">去程 ' + T.departure.chosen.no + '</div><div class="lg">西九龍 ' + T.departure.chosen.dep + ' → 汕頭 ' + T.departure.chosen.arr + '（12/24）</div></div></div>' +
-        '<div class="leg-item"><span class="num-pin" style="background:#7a5aa6">🚄</span><div><div class="nm">回程 G925</div><div class="lg">潮汕 15:55 → 西九龍 18:17（12/27）</div></div></div>';
+        '<div class="leg-item"><span class="num-pin" style="background:#7a5aa6">🚄</span><div><div class="nm">回程 D663 + 地鐵過關</div><div class="lg">潮汕 16:33 → 深圳北 18:23 → 4 號線 → 福田口岸（12/27）</div></div></div>';
       $('#legPanel').innerHTML = html; return;
     }
     const d = dayOf(sel), nums = numbering(sel);
@@ -592,14 +597,25 @@
       return '<div class="food-card">' + (ph ? '<div class="ph" data-bg="' + esc(ph.src) + '" data-full="' + esc(ph.src) + '" data-page="' + esc(ph.page) + '" data-lic="' + esc(ph.license) + '"></div>' : '') +
         '<div class="bd"><h4>' + esc(f.zh) + '</h4><div class="en">' + esc(f.en) + '</div><p>' + esc(f.desc) + '</p><div class="cost">' + esc(f.cost) + '</div></div></div>';
     }).join('');
+    const dpUrl = k => 'https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw);
+    $('#foodByDay').innerHTML = dayIds().map(id => {
+      const d = dayOf(id);
+      const meals = d.items.filter(it => it.type === 'meal' || (it.picks && /🍽|🍧|早餐|午餐|晚餐|夜宵/.test(it.title || '')) || (it.place === 'longyan'));
+      if (!meals.length) return '';
+      return '<div class="fbd-card" style="--c:' + d.color + '"><h4>Day ' + d.n + ' · ' + esc(d.label) + '<span>' + esc(d.area) + '</span></h4><ul>' +
+        meals.map(it => '<li><span class="t">' + esc(it.time) + '</span><b>' + esc(stripNums(it.title || '').replace(/^🍽\s*/, '')) + '</b>' +
+          (it.picks ? '<div class="shops">' + it.picks.map(k => '<a target="_blank" rel="noopener" href="' + dpUrl(k) + '">' + (k.ok ? '⭐ ' : '') + esc(k.n) + '</a>').join('') + '</div>' : '') + '</li>').join('') +
+        '</ul></div>';
+    }).join('');
     $('#foodPlaces').innerHTML = '<tr><th>行程日</th><th>餐廳</th><th>點評推薦菜</th><th>點評評分</th><th>人均</th><th>連結</th></tr>' +
       T.foodPlaces.map(f => {
         const p = f.place ? P[f.place] : null;
         const city = /潮州/.test(f.area) ? '潮州' : /揭陽/.test(f.area) ? '揭阳' : '汕头';
         const mapLinks = p ? '<a class="gmap-btn maponly-btn" data-showplace="' + f.place + '">📍 地圖</a> <a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>'
           : '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(f.search || f.name, city) + '">高德搜尋</a>';
-        const dpLink = f.city ? ' <a class="link-btn" target="_blank" rel="noopener" href="https://www.dianping.com/search/keyword/' + f.city + '/0_' + encodeURIComponent(f.name) + '">點評 ↗</a>' : '';
-        return '<tr><td class="small"><b>' + esc(f.day) + '</b></td><td><b>' + esc(f.name) + '</b><div class="small">' + esc(f.area) + '</div>' + (f.note ? '<div class="small">' + esc(f.note) + '</div>' : '') + '</td><td>' + esc(f.dish) + '</td><td class="small">' + (f.city ? '⭐ ' : '') + esc(f.dp || '—') + '</td><td>' + esc(f.cost) + ' ' + VB[f.v] + '</td><td><div class="links">' + mapLinks + dpLink + '</div></td></tr>';
+        const dpCity = f.city || ({ '潮州':221, '揭阳':222 }[city] || 207);
+        const dpLink = ' <a class="link-btn" target="_blank" rel="noopener" href="https://www.dianping.com/search/keyword/' + dpCity + '/0_' + encodeURIComponent(f.dpkw || f.search || f.name) + '">點評 ↗</a>';
+        return '<tr><td class="small"><b>' + esc(f.day) + '</b></td><td><b>' + esc(f.name) + '</b><div class="small">' + esc(f.area) + '</div>' + (f.note ? '<div class="small">' + esc(f.note) + '</div>' : '') + '</td><td>' + esc(f.dish) + '</td><td class="small">' + (f.city && f.v === 'ok' ? '⭐ ' : '') + esc(f.dp || '—') + '</td><td>' + esc(f.cost) + ' ' + VB[f.v] + '</td><td><div class="links">' + mapLinks + dpLink + '</div></td></tr>';
       }).join('');
   }
 

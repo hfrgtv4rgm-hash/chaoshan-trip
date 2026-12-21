@@ -233,3 +233,36 @@ table.itin tr.car td{background:#f7efe3;}
 .picks li{background:rgba(160,120,80,.08);border-left:3px solid var(--accent,#b08050);border-radius:6px;padding:6px 8px;font-size:13px}
 .picks .small{font-size:12px;color:var(--ink-soft);margin:2px 0 4px}
 .picks .links{margin-top:2px}
+
+/* 每日食乜 */
+.fbd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:8px}
+.fbd-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.fbd-card h4{margin:0 0 8px;font-size:15px}
+.fbd-card h4 span{font-weight:400;font-size:12px;color:var(--ink-soft);margin-left:8px}
+.fbd-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fbd-card li{font-size:13px}
+.fbd-card .t{display:block;font-size:11.5px;color:var(--ink-soft)}
+.fbd-card .shops{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.fbd-card .shops a{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(160,120,80,.1);color:inherit;text-decoration:none}
+.fbd-card .shops a:hover{background:rgba(160,120,80,.22)}
+/* 行程表：闊啲 */
+table.itin th:nth-child(1),table.itin td:nth-child(1){width:96px;}
+table.itin th:nth-child(3),table.itin td:nth-child(3){width:110px;}
+table.itin th:nth-child(4),table.itin td:nth-child(4){width:92px;}
+table.itin th:nth-child(5),table.itin td:nth-child(5){width:44px;}
+.picks{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+/* 手機：行程表變卡片，活動欄用盡全闊 */
+@media (max-width:760px){
+  table.itin{min-width:0;}
+  table.itin tr:has(th){display:none;}
+  table.itin tr{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"time budget paid" "act act act" "note note note";border-top:1px solid var(--line);}
+  table.itin td{display:block;border-top:0;width:auto!important;padding:8px 12px;}
+  table.itin td:nth-child(1){grid-area:time;padding-bottom:0;}
+  table.itin td:nth-child(2){grid-area:act;}
+  table.itin td:nth-child(3){grid-area:note;padding-top:0;}
+  table.itin td:nth-child(3):empty{display:none;}
+  table.itin td:nth-child(4){grid-area:budget;padding-bottom:0;}
+  table.itin td:nth-child(5){grid-area:paid;padding-bottom:0;}
+  table.itin .act-thumb{max-width:96px;}
+  .picks{grid-template-columns:1fr;}
+}
