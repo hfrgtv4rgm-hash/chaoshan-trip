@@ -225,9 +225,9 @@
       if (meta.length) sub += '<div class="sub-note">' + meta.join('　') + ' ' + (VB[p.v] || '') + '</div>';
     }
     if (it.note) sub += '<div class="sub-note">' + it.note + '</div>';
-    if (it.picks) sub += '<ul class="picks">' + it.picks.map(k => '<li><b>' + esc(k.n) + '</b> ' + (k.ok ? '<span class="vb ok">點評必吃榜</span>' : '<span class="vb est">未核實</span>') + '<div class="small">' + esc(k.d) + '</div><div class="links">' +
+    if (it.picks) sub += '<ul class="picks">' + it.picks.map(k => '<li><b>' + esc(k.n) + '</b> ' + (k.ok ? '<span class="vb ok">點評必吃榜</span>' : k.r ? '<span class="vb ok">點評 ★' + esc(k.r) + '</span>' : '<span class="vb est">未核實</span>') + '<div class="small">' + esc(k.d) + '</div><div class="links">' +
       '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(k.kw, k.c) + '">高德搜尋</a>' +
-      (k.dp ? '<a class="link-btn" target="_blank" rel="noopener" href="https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw) + '">點評 ↗</a>' : '') + '</div></li>').join('') + '</ul>';
+      (k.url || k.dp ? '<a class="link-btn" target="_blank" rel="noopener" href="' + esc(k.url || ('https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw))) + '">點評 ↗</a>' : '') + '</div></li>').join('') + '</ul>';
     const ph = p ? photoOf(p) : null;
     act = '<div class="act-wrap">' + (ph ? imgTag(ph, 'act-thumb', p.zh) : '') + '<div>' + pin + hotelIcon + esc(title) +
       (p && p.approx ? '<span class="vb est">位置約略</span>' : '') +
@@ -597,14 +597,14 @@
       return '<div class="food-card">' + (ph ? '<div class="ph" data-bg="' + esc(ph.src) + '" data-full="' + esc(ph.src) + '" data-page="' + esc(ph.page) + '" data-lic="' + esc(ph.license) + '"></div>' : '') +
         '<div class="bd"><h4>' + esc(f.zh) + '</h4><div class="en">' + esc(f.en) + '</div><p>' + esc(f.desc) + '</p><div class="cost">' + esc(f.cost) + '</div></div></div>';
     }).join('');
-    const dpUrl = k => 'https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw);
+    const dpUrl = k => k.url || 'https://www.dianping.com/search/keyword/' + k.dp + '/0_' + encodeURIComponent(k.kw);
     $('#foodByDay').innerHTML = dayIds().map(id => {
       const d = dayOf(id);
       const meals = d.items.filter(it => it.type === 'meal' || (it.picks && /🍽|🍧|早餐|午餐|晚餐|夜宵/.test(it.title || '')) || (it.place === 'longyan'));
       if (!meals.length) return '';
       return '<div class="fbd-card" style="--c:' + d.color + '"><h4>Day ' + d.n + ' · ' + esc(d.label) + '<span>' + esc(d.area) + '</span></h4><ul>' +
         meals.map(it => '<li><span class="t">' + esc(it.time) + '</span><b>' + esc(stripNums(it.title || '').replace(/^🍽\s*/, '')) + '</b>' +
-          (it.picks ? '<div class="shops">' + it.picks.map(k => '<a target="_blank" rel="noopener" href="' + dpUrl(k) + '">' + (k.ok ? '⭐ ' : '') + esc(k.n) + '</a>').join('') + '</div>' : '') + '</li>').join('') +
+          (it.picks ? '<div class="shops">' + it.picks.map(k => '<a target="_blank" rel="noopener" href="' + dpUrl(k) + '">' + (k.ok ? '⭐ ' : '') + esc(k.n) + (k.r ? ' ★' + esc(k.r) : '') + '</a>').join('') + '</div>' : '') + '</li>').join('') +
         '</ul></div>';
     }).join('');
     $('#foodPlaces').innerHTML = '<tr><th>行程日</th><th>餐廳</th><th>點評推薦菜</th><th>點評評分</th><th>人均</th><th>連結</th></tr>' +
@@ -614,7 +614,7 @@
         const mapLinks = p ? '<a class="gmap-btn maponly-btn" data-showplace="' + f.place + '">📍 地圖</a> <a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>'
           : '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(f.search || f.name, city) + '">高德搜尋</a>';
         const dpCity = f.city || ({ '潮州':221, '揭阳':222 }[city] || 207);
-        const dpLink = ' <a class="link-btn" target="_blank" rel="noopener" href="https://www.dianping.com/search/keyword/' + dpCity + '/0_' + encodeURIComponent(f.dpkw || f.search || f.name) + '">點評 ↗</a>';
+        const dpLink = ' <a class="link-btn" target="_blank" rel="noopener" href="' + esc(f.url || ('https://www.dianping.com/search/keyword/' + dpCity + '/0_' + encodeURIComponent(f.dpkw || f.search || f.name))) + '">點評 ↗</a>';
         return '<tr><td class="small"><b>' + esc(f.day) + '</b></td><td><b>' + esc(f.name) + '</b><div class="small">' + esc(f.area) + '</div>' + (f.note ? '<div class="small">' + esc(f.note) + '</div>' : '') + '</td><td>' + esc(f.dish) + '</td><td class="small">' + (f.city && f.v === 'ok' ? '⭐ ' : '') + esc(f.dp || '—') + '</td><td>' + esc(f.cost) + ' ' + VB[f.v] + '</td><td><div class="links">' + mapLinks + dpLink + '</div></td></tr>';
       }).join('');
   }
