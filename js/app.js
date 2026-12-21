@@ -73,7 +73,7 @@
      ===================================================================== */
   function renderHero(){
     $('#heroEyebrow').textContent = 'Chaoshan Rail Trip · ' + state.trav + ' Travellers';
-    $('#heroLead').innerHTML = T.meta.dates + '，4日3夜。12/24 晚 18:07 由香港西九龍搭高鐵到汕頭，自駕 SUV 環遊南澳島，行潮州古城、揭陽學宮，最後由潮汕站搭高鐵返港。';
+    $('#heroLead').innerHTML = T.meta.dates + '，4日3夜。12/24 晚 18:07 由香港西九龍搭高鐵到汕頭，自駕 7 座 MPV 去南澳島，行潮州古城、揭陽學宮，最後由潮汕站搭高鐵返港。';
     const shots = [['nanao','南澳島'],['guangji','潮州 廣濟橋'],['smallpark','汕頭 小公園'],['xuegong','揭陽 學宮']];
     $('#heroPhotos').innerHTML = shots.map(s => {
       const ph = PH[s[0]] && PH[s[0]][0];
@@ -575,9 +575,9 @@
     $('#carSchedule').innerHTML = '<div class="tbl-card"><h4>🚙 自駕租車：取車／還車時間表（' + state.trav + ' 人 · ' + esc(cr.vehicle) + '）</h4><div class="table-scroll"><table class="data"><tr><th>時間</th><th>事項</th><th>地點</th><th>備註</th><th>已辦</th></tr>' +
       cr.steps.map((c, i) => '<tr><td class="tno">' + esc(c.when) + '</td><td><b>' + esc(c.what) + '</b></td><td>' + esc(c.where) + '</td><td class="small">' + esc(c.note) + '</td><td class="col-paid"><input type="checkbox" class="persist-check" data-key="rent-' + i + '"></td></tr>').join('') +
       '</table></div>' +
-      '<h4 style="margin-top:16px">💴 租車費用估算 ' + VB.est + '</h4><div class="table-scroll"><table class="data"><tr><th>項目</th><th>估算</th></tr>' +
-      cr.costs.map(c => '<tr><td>' + esc(c[0]) + '</td><td>¥' + fmt(c[1]) + '–' + fmt(c[2]) + '</td></tr>').join('') +
-      '<tr><td style="text-align:right;font-weight:700">合計（估算）</td><td><b>¥' + fmt(crTot[0]) + '–' + fmt(crTot[1]) + '</b><div class="small">≈HK$' + fmt(crTot[0] * state.fx) + '–' + fmt(crTot[1] * state.fx) + '</div></td></tr></table></div>' +
+      '<h4 style="margin-top:16px">💴 租車費用</h4><div class="table-scroll"><table class="data"><tr><th>項目</th><th>金額</th></tr>' +
+      cr.costs.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + (c[3] === 'ok' ? '¥' + c[1].toLocaleString('en', {maximumFractionDigits: 2}) + ' ' + VB.ok : '¥' + fmt(c[1]) + '–' + fmt(c[2]) + ' ' + VB.est) + '</td></tr>').join('') +
+      '<tr><td style="text-align:right;font-weight:700">合計</td><td><b>¥' + fmt(crTot[0]) + '–' + fmt(crTot[1]) + '</b><div class="small">≈HK$' + fmt(crTot[0] * state.fx) + '–' + fmt(crTot[1] * state.fx) + '</div></td></tr></table></div>' +
       '<div class="small" style="margin-top:8px;color:var(--ink-soft)">' + esc(cr.deposit) + '</div></div>';
     initPersisted($('#carSchedule'));
     $('#localTransport').innerHTML = T.localTransport.map(x => '<div class="doc-card"><h4>' + x.title + '</h4><div class="doc-sub" style="font-size:13px;color:var(--ink)">' + x.body + '</div>' + (x.cost ? '<div class="fee"><span class="tot">' + x.cost + '</span> ' + VB.est + '</div>' : '') + '</div>').join('');
