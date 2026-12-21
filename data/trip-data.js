@@ -18,7 +18,7 @@ window.TRIP = {
     startDate: '2026-12-23',
     endDate: '2026-12-27',
     defaultTravellers: 6,
-    dataVersion: 8,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
+    dataVersion: 9,        // 改咗預設值就加 1，會重設瀏覽器內舊嘅人數／預算
     fxHKDperCNY: 1.09,      // ≈ 匯率，可喺「預算」頁修改
     researchedOn: '2026-11-24',
     storagePrefix: 'stc:'   // localStorage 前綴，避免同 Hokkaido 版互相覆蓋
@@ -171,7 +171,8 @@ window.TRIP = {
         { place:'yunao', why:'環島要多兜一大段路；海鮮喺後宅食一樣得。' },
         { place:'zongbing', why:'喺深澳鎮，要額外兜路，而且 17:30 收門要趕。' },
         { place:'longquan', why:'喺汕頭市區另一邊，南澳去潮州要專登兜路，來回多約 1 小時車。' },
-        { place:'qinglong', why:'規模細，同韓文公祠、開元寺性質重複。' },
+        { place:'qinglong', why:'規模細，同開元寺性質重複。' },
+        { place:'hanwengong', why:'改去隱香堂文化藝術坊做手工 DIY；仲可以由南澳直接揸去西湖泊車，唔使過江兜。' },
         { place:'songjing', why:'睇唔睇到井口要靠潮退（之前已刪）。' },
         { place:'qianao', why:'同長山尾燈塔重複（之前已刪）。' }
       ],
@@ -238,16 +239,16 @@ window.TRIP = {
       route:['hotelQJ','oldtown','smallpark','nanaoBridge','qingao','tropicSquare','gate','hotelNA'] },
 
     D3: { n:3, date:'2026-12-26', label:'12/26（六）', color:'#b5473a', area:'南澳 → 潮州 → 揭陽',
-      title:'Day 3 · 長山尾燈塔 → 潮州古城（滷鵝、糖水、打冷）→ 揭陽按摩', summary:'09:00 先出發（瞓夠先走），順路停長山尾燈塔，之後直入潮州。車泊西湖一帶，全日步行古城：午餐食滷鵝、下晝食糖水、晚餐食打冷，夜晚揸車去揭陽入住，再去沖腳按摩。',
-      note:'<b>✂ 鬆動版：</b>刪咗龍泉岩（喺汕頭兜路，來回要多約 1 小時車）、青龍古廟、潮州西湖（只用嚟泊車）。潮州部分由 5 個鐘加到成日，中間有茶館同糖水位抖。<br><b>自駕安排：</b>韓文公祠喺韓江東岸，睇完先揸車過江泊西湖一帶，之後全程步行，食完打冷先返去取車。<br><b>食店資料：</b>滷鵝、糖水、打冷店唔喺點評必吃榜，資料來自遊記／網上文章 <span class="vb est">未核實</span>；部分文章有推廣性質，出發前喺點評睇最新評價同營業時間。',
+      title:'Day 3 · 長山尾燈塔 → 潮州隱香堂手作 DIY → 古城（滷鵝、糖水、打冷）→ 揭陽按摩', summary:'09:00 先出發（瞓夠先走），順路停長山尾燈塔，之後直入潮州。車泊西湖一帶，全日步行：11:00 隱香堂手作 DIY，午餐食滷鵝、下晝食糖水、晚餐食打冷，夜晚揸車去揭陽入住，再去沖腳按摩。',
+      note:'<b>✂ 鬆動版：</b>刪咗龍泉岩（喺汕頭兜路，來回要多約 1 小時車）、青龍古廟、潮州西湖（只用嚟泊車）。潮州部分由 5 個鐘加到成日，中間有茶館同糖水位抖。<br><b>🏺 改動：</b>韓文公祠改為隱香堂文化藝術坊手工 DIY（少睇一個古建築，多一樣自己動手嘅體驗）。<br><b>自駕安排：</b>由南澳直接揸去西湖一帶泊車，之後全程步行，食完打冷先返去取車。<br><b>食店資料：</b>滷鵝、糖水、打冷店唔喺點評必吃榜，資料來自遊記／網上文章 <span class="vb est">未核實</span>；部分文章有推廣性質，出發前喺點評睇最新評價同營業時間。',
       items:[
         { time:'08:00–09:00', type:'car', place:'hotelNA', title:'🚙 酒店早餐、退房，行李上車', note:'早餐開餐時間請向酒店確認。' },
         { time:'09:00–09:15', type:'drive', from:'hotelNA', to:'csw', km:11.6, osrm:11, est:15 },
         { time:'09:15–09:45', dur:'約 30 分鐘', type:'sight', place:'csw', title:'長山尾燈塔 ＋ 南澳大橋景觀（順路影相）', also:'nanaoBridge', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'09:45–10:45', type:'drive', from:'csw', to:'hanwengong', km:53.6, osrm:45, est:60, note:'經南澳大橋返大陸（過橋收費）直入潮州' },
-        { time:'10:45–11:30', dur:'約 45 分鐘', type:'sight', place:'hanwengong', title:'韓文公祠（需預約）', cost:{amt:0, per:'person', cat:'ticket'} },
-        { time:'11:30–11:45', type:'drive', from:'hanwengong', to:'westlake', km:5.1, osrm:7, est:15, note:'過韓江去西岸，泊西湖公園一帶停車場（之後全程步行，停車場位置以高德為準）' },
-        { time:'12:00–13:00', dur:'約 1 小時', type:'meal', title:'🍽 午餐：潮州滷鵝（滷味）', note:'4 個人可以叫鵝肉拼盤（鵝肉、鵝肝、鵝頭、鵝腸）配白粥。',
+        { time:'09:45–10:45', type:'drive', from:'csw', to:'westlake', km:55.8, osrm:48, est:60, note:'經南澳大橋返大陸（過橋收費）直入潮州，泊西湖公園一帶停車場（之後全程步行，停車場位置以高德為準）' },
+        { time:'10:45–11:00', type:'walk', title:'步行去隱香堂（位置未核實，用高德睇距離）' },
+        { time:'11:00–12:00', dur:'約 1 小時', type:'sight', title:'🏺 隱香堂文化藝術坊 · 手工 DIY（代替韓文公祠）', note:'<b>要預約 6 人</b>：前一兩日喺點評／電話訂 11:00 場，問清做咩（手拉壺拉坯／其他手作）、每人價錢、幾耐、<b>燒製要幾日、可唔可以寄返香港</b>（未燒嘅泥坯好易爛）。著唔怕整污糟嘅衫。<br><span class="vb na">未核實</span> 網上搜唔到呢間店嘅地址、價錢同營業時間；以點評／高德為準。如果唔喺古城，就改喺食完午餐（13:00）先去，廣濟橋順延。', links:[['高德搜尋','https://uri.amap.com/search?keyword=%E9%9A%90%E9%A6%99%E5%A0%82%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E5%9D%8A&city=%E6%BD%AE%E5%B7%9E&callnative=1'],['大眾點評','https://www.dianping.com/search/keyword/221/0_%E9%9A%90%E9%A6%99%E5%A0%82%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E5%9D%8A']], cost:{amt:100, per:'person', cat:'fun', est:true} },
+        { time:'12:00–13:00', dur:'約 1 小時', type:'meal', title:'🍽 午餐：潮州滷鵝（滷味）', note:'6 個人可以叫兩份鵝肉拼盤（鵝肉、鵝肝、鵝頭、鵝腸）配白粥。',
           picks:[
             { n:'溪口劉卜鵝肉店', d:'上西平路與開元路交界 · 離古城約 500 m · 甜口滷鵝，飯市排隊（攜程遊記）', kw:'溪口刘卜鹅肉店', c:'潮州', dp:221 },
             { n:'祥木記（古城鎮海樓店）', d:'1935 年老字號 · 招牌滷水粉鵝肝（網上文章，有推廣性質）', kw:'祥木记 卤鹅', c:'潮州', dp:221 },
@@ -282,7 +283,7 @@ window.TRIP = {
             { n:'印象足道', d:'東山片區 · 高德 4.4（搜尋結果）', kw:'印象足道 揭阳', c:'揭阳', dp:222 }
           ], cost:{amt:160, per:'person', cat:'fun', est:true} }
       ],
-      route:['hotelNA','csw','nanaoBridge','hanwengong','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY'] },
+      route:['hotelNA','csw','nanaoBridge','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY'] },
 
     D4: { n:4, date:'2026-12-27', label:'12/27（日）', color:'#7a5aa6', area:'揭陽 → 香港',
       title:'Day 4 · 揭陽古城 → 潮汕站 → D663 深圳北 → 地鐵過關返港', summary:'瞓遲少少，09:15 連行李出發，行揭陽古城、學宮（11:30 午休前）、進賢門，食完午餐 14:30 前喺潮汕站還車，搭 D663 16:33 去深圳北（18:23），轉地鐵 4 號線去福田口岸過關，東鐵綫返香港。',
@@ -364,7 +365,7 @@ window.TRIP = {
         { id:'hotelNA', zh:'雅斯特国际酒店(汕头南澳岛店)', en:"Yaste International Hotel Nan'ao Island", lat:23.41023, lng:117.03227,
           rating:'攜程 4.5／5（58 條點評）· 南澳島高檔酒店榜 No.9', ratingV:'ok', opened:'2026 年開業', price:[350,600], room:'有海景房、套房、連通房、親子房（面積未核實）',
           facilities:'自助早餐、智能客控、兒童樂園、棋牌室、機器人服務、觀景露台；<b>泊車未列明</b>',
-          dist:{'北回歸線廣場（Day 2）':'14.5 km（OSRM 約 15 分鐘）','長山尾燈塔（Day 3 第一站）':'11.6 km（OSRM 約 11 分鐘）','潮州韓文公祠（經長山尾）':'約 65 km（約 1 小時 15 分）'},
+          dist:{'北回歸線廣場（Day 2）':'14.5 km（OSRM 約 15 分鐘）','長山尾燈塔（Day 3 第一站）':'11.6 km（OSRM 約 11 分鐘）','潮州西湖停車（經長山尾）':'約 67 km（約 1 小時 15 分）'},
           pros:['新酒店，有海景房','住縣城，晚餐選擇多','Day 2 唔使趕住離島'],
           cons:['點評數少，評分未穩定','Day 3 去潮州要多約 1 小時車程','12/25 聖誕夜（週五）房價可能偏高'],
           cancel:'按房價方案而定', links:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/135797548.html']] }
@@ -485,11 +486,12 @@ window.TRIP = {
     { key:'taxi', cat:'local', label:'滴滴／的士（Day 1 兩架；Day 2 司機去門店；Day 3 按摩去返兩架）', amt:220, per:'group', v:'est' },
     { key:'food', cat:'food', label:'餐飲（每人每日約 ¥300 × 4 日）', amt:1200, per:'person', v:'est' },
     { key:'tickets', cat:'ticket', label:'景點門票（廣濟橋 ¥20 等）', amt:30, per:'person', v:'est' },
+    { key:'diy', cat:'fun', label:'隱香堂手工 DIY（Day 3，未核實價錢）', amt:100, per:'person', v:'est' },
     { key:'escape', cat:'fun', label:'密室逃脫 1 場（Day 2）', amt:90, per:'person', v:'est' },
     { key:'massage', cat:'fun', label:'沖腳／按摩 70–90 分鐘（Day 3）', amt:160, per:'person', v:'est' },
     { key:'misc', cat:'misc', label:'手信、茶葉、雜費', amt:300, per:'person', v:'est' }
   ],
-  budgetCats: { rail:'🚄 高鐵', hotel:'🏨 住宿', local:'🚗 本地交通', food:'🍽 餐飲', ticket:'🎫 門票', fun:'🎭 密室·按摩', misc:'🛍 雜項' },
+  budgetCats: { rail:'🚄 高鐵', hotel:'🏨 住宿', local:'🚗 本地交通', food:'🍽 餐飲', ticket:'🎫 門票', fun:'🎭 密室·按摩·手作', misc:'🛍 雜項' },
 
   weather: [
     { day:'Day 1', date:'2026-12-24', loc:'汕頭', lat:23.36, lon:116.71 },
@@ -504,7 +506,7 @@ window.TRIP = {
     '<b>開售時間：</b>每個車站唔同。實測潮汕站係 14:00 起售；西九龍出發嘅車票喺當日上午已經可以買。以 12306 App 顯示為準。',
     '<b>天氣（12/21 Open-Meteo 預報）：</b>12/24 汕頭多雲 16–22°C；12/25 南澳有機會毛毛雨，13–21°C，海邊風約 24 km/h；<b>12/26 冷空氣到</b>，潮州 7–18°C，晚上揭陽得 6°C 左右；12/27 晴，揭陽朝早低至約 4°C。<b>要帶厚外套</b>，洋蔥式著衫。天氣頁每次打開都會即時更新。',
     '<b>日照：</b>12 月日落約 17:45，南澳戶外景點盡量 17:30 前完成。',
-    '<b>預約：</b>韓文公祠要提前預約（旅遊平台資料）；揭陽學宮中午有午休、週一閉館。',
+    '<b>預約：</b>隱香堂手作 DIY 要預約 6 人（12/26 11:00）；揭陽學宮中午有午休、週一閉館。',
     '<b>支付：</b>AlipayHK／WeChat Pay 為主，帶少量人民幣現金。',
     '<b>網絡：</b>內地上 Google／WhatsApp 要用香港 SIM 漫遊或 eSIM；地圖建議用高德（本頁導航掣已用 WGS-84 座標轉換）。',
     '<b>密室／按摩：</b>密室要喺點評／美團預約 6 人場次（12/25 聖誕節，早啲 book）；按摩入門前問清套餐、時長同價錢，正規足療店一般有價目表。兩樣都係估算價。',
