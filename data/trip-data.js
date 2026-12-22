@@ -57,6 +57,9 @@ window.TRIP = {
       desc:'2026 年開業，攜程 4.5 分（58 條點評），有海景房、觀景露台、自助早餐、親子房。', photo:null,
       tips:'喺南澳縣城後宅鎮，附近有食肆。攜程設施列表冇寫泊車，入住前請向酒店確認停車位。', v:'ok',
       src:[['攜程','https://m.ctrip.com/html5/hotel/hoteldetail/135797548.html']] },
+    chaoji: { type:'food', zh:'潮济堂咖啡馆（华银国际大厦店）', en:'Chaojitang Café (Huayin International Building)', lat:23.36395, lng:116.71441, area:'汕頭 龍湖區 長平路 華銀國際大廈 122 號鋪', photo:null, approx:true,
+      desc:'中藥舖風格復古咖啡館，有手沖咖啡、Wi-Fi、可充電。',
+      tips:'地圖標記係華銀國際大廈位置（OSM），舖位座標未核實。', hours:'08:00–23:00（小紅書）', v:'est' },
     hongji: { type:'food', zh:'洪记茶点王（珠江路店）', en:'Hongji Dim Sum (Zhujiang Road)', lat:23.38006, lng:116.73386, area:'汕頭 龍湖區 珠江路 3 號（珠江路美食街）', photo:null, approx:true,
       desc:'珠江路美食街嘅潮式茶點舖，你提供嘅資料：營業 07:00–凌晨 02:30。',
       tips:'地圖標記係珠江路大約位置（門牌座標未核實），導航請搜「洪记茶点王 珠江路店」。', hours:'07:00–02:30（你提供）', v:'est' },
@@ -228,7 +231,7 @@ window.TRIP = {
             { n:'丹霞阿弟鵝肉店（丹霞莊中區店）', d:'滷鵝熟食 · 丹霞南街丹霞莊中區 40 棟底層 · ¥21／人', kw:'丹霞阿弟鹅肉店', c:'汕头', dp:207, r:'4.1', url:'https://m.dianping.com/shopinfo/G1GYMBjvNG4QFCD7' },
             { n:'如如糯米鋪（總店）', d:'🍡 糯米甜品 · 丹霞莊西區 36 幢 106 號 · ¥14／人', kw:'如如糯米铺', c:'汕头', dp:207, r:'4.0', url:'https://m.dianping.com/shopinfo/G6wN5FG3XAnKsIIY' }
           ], cost:{amt:45, per:'person', cat:'food', est:true} },
-        { time:'12:30–14:15', type:'free', title:'☕ 自由時間：行萬象城／飲杯嘢（密室 15:00 開場）', note:'唔想等可以喺萬象城行吓，或者返全季大堂坐（已退房，車可泊酒店）。' },
+        { time:'12:30–14:15', type:'free', place:'chaoji', title:'☕ 自由時間：潮濟堂咖啡館（華銀國際大廈店）＋ 行萬象城（密室 15:00 開場）', note:'由丹霞莊行過去好近（華銀國際大廈喺長平東路丹苑社區，距離未實測）。中藥舖裝修嘅復古咖啡館，有手沖咖啡；食客推介<b>黑芝麻</b>同<b>香櫞</b>口味咖啡，枸杞款偏淡。店內有賣紅紙包裝掛耳咖啡同茶，可以做手信。之後可以喺萬象城行吓。', picks:[ { n:'潮濟堂咖啡館（華銀國際大廈店）', d:'長平路華銀國際大廈 122 號鋪 · 08:00–23:00 · ¥34／人 · 小紅書 4.7（24 則評價）', kw:'潮济堂咖啡馆 华银国际大厦', c:'汕头', dp:207 } ], cost:{amt:34, per:'person', cat:'food', est:true} },
         { time:'14:15–14:40', type:'free', title:'🚗 去大師時刻（金砂東路國際商業大廈 2 棟 29 樓，距蘇寧廣場約 1.2 km）', note:'車程短，但要預時間搵車位同等𨋢上 29 樓（估算）。泊大廈停車場（位置以高德為準）。<b>14:45 前一定要到</b>。' },
         { time:'14:45–16:30', dur:'1 小時 30 分（14:45 簽到）', type:'sight', title:'🎭 密室逃脫（✅ 已訂）：大師時刻·TIMING「鄭先生—細節推理」', note:'<b>預訂成功（點評，拼場成功 · 6 人已滿）</b>：12/25（五）<b>15:00–16:30</b>，主題「鄭先生—細節推理」。<br>• <b>開場前 15 分鐘（14:45）</b>憑預訂手機號後四位入場；<b>遲到 15 分鐘不可入場</b>，遲到時間計入遊戲時間、不會延長。<br>• 退款：拼場成功後<b>不可退款</b>；平台唔支援改單，要改時間要聯絡商家協商。<br>• 營業：週一至五 14:00–22:30。大眾點評 4.8 分（1,471 條評價）。行李放車尾。<br>價錢：訂單截圖冇顯示，預算暫用 ¥88／人 <span class="vb est">估算</span>。',
           picks:[ { n:'大師時刻·TIMING 原創機械密室', d:'金砂東路國際商業大廈 2 棟 29 樓 · 鄭先生—細節推理 · 15:00–16:30', kw:'大师时刻 TIMING 原创机械密室', c:'汕头', dp:207, r:'4.8', url:'https://m.dianping.com/shopshare/l5X309LM1puYVAm1' } ], cost:{amt:88, per:'person', cat:'fun', est:true} },
@@ -240,7 +243,7 @@ window.TRIP = {
             { n:'後宅鎮海鮮（自己揀）', d:'喺點評搜「南澳 後宅 海鮮」睇最新評分', kw:'南澳 后宅 海鲜', c:'汕头', dp:207 }
           ], cost:{amt:120, per:'person', cat:'food', est:true} }
       ],
-      route:['hotelQJ','hongji','oldtown','smallpark','nanaoBridge','csw','hotelNA'] },
+      route:['hotelQJ','hongji','oldtown','smallpark','chaoji','nanaoBridge','csw','hotelNA'] },
 
     D3: { n:3, date:'2026-12-26', label:'12/26（六）', color:'#b5473a', area:'南澳 → 潮州 → 揭陽',
       title:'Day 3 · 青澳灣 → 潮州（滷鵝、隱香堂香道 DIY、糖水、打冷）→ 揭陽按摩', summary:'朝早先去青澳灣同北回歸線廣場（離酒店約 15 分鐘），10:20 出發去潮州。車泊西湖一帶，全日步行：午餐滷鵝、13:00 隱香堂香道 DIY、廣濟橋、開元寺、糖水，晚餐打冷，夜晚揸車去揭陽入住，再步行約 10 分鐘去泰古里按摩（已預約）。',
