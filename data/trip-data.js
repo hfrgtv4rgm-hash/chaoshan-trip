@@ -60,6 +60,8 @@ window.TRIP = {
     chaoji: { type:'food', zh:'潮济堂咖啡馆（华银国际大厦店）', en:'Chaojitang Café (Huayin International Building)', lat:23.36395, lng:116.71441, area:'汕頭 龍湖區 長平路 華銀國際大廈 122 號鋪', photo:null, approx:true,
       desc:'中藥舖風格復古咖啡館，有手沖咖啡、Wi-Fi、可充電。',
       tips:'地圖標記係華銀國際大廈位置（OSM），舖位座標未核實。', hours:'08:00–23:00（小紅書）', v:'est' },
+    taili: { type:'sight', zh:'泰黎里·泰式按摩SPA', en:'Tailili Thai Massage SPA', lat:23.5555, lng:116.3846, area:'揭陽 東升街道蓮花居委（國源路／興社路一帶）', photo:null, approx:true,
+      desc:'Day 3 晚已預約嘅泰式按摩店。', tips:'座標係按點評地圖截圖相對亞朵位置估算，導航請搜「泰黎里 泰式按摩SPA」。', v:'est' },
     hongji: { type:'food', zh:'洪记茶点王（珠江路店）', en:'Hongji Dim Sum (Zhujiang Road)', lat:23.38006, lng:116.73386, area:'汕頭 龍湖區 珠江路 3 號（珠江路美食街）', photo:null, approx:true,
       desc:'珠江路美食街嘅潮式茶點舖，你提供嘅資料：營業 07:00–凌晨 02:30。',
       tips:'地圖標記係珠江路大約位置（門牌座標未核實），導航請搜「洪记茶点王 珠江路店」。', hours:'07:00–02:30（你提供）', v:'est' },
@@ -286,10 +288,10 @@ window.TRIP = {
         { time:'19:30–20:10', type:'drive', from:'westlake', to:'hotelJY', km:31.9, osrm:27, est:40, note:'自駕去揭陽酒店' },
         { time:'20:10', type:'car', place:'hotelJY', title:'🅿 泊車：揭陽亞朵免費泊車過夜' },
         { time:'20:10', type:'hotel', place:'hotelJY', title:'入住 揭陽榕城揭陽樓亞朵酒店', note:'<b>已訂（Trip.com）</b>：雅緻大床房，<b>唔包早餐</b>；套餐有<b>深夜粥 1 份</b>（按摩返嚟可以食）同<b>延遲退房至 14:00</b>（視乎房量）。14:00 後入住。', cost:{amt:335, per:'room', cat:'hotel'} },
-        { time:'20:45–22:15', dur:'約 1.5 小時', type:'sight', title:'💆 泰式按摩（✅ 已預約）：泰黎里', note:'<b>已預約泰黎里</b>，由亞朵<b>步行約 10 分鐘</b>，返酒店放低行李就行過去，<b>唔使揸車／叫車</b>。套餐、價錢、地址同營業時間未核實：入門前問清套餐、時長同價錢。',
-          picks:[ { n:'泰黎里（揭陽）', d:'已預約 · 由亞朵步行約 10 分鐘（詳情未核實）', kw:'泰黎里 揭阳', c:'揭阳', dp:222 } ], cost:{amt:230, per:'person', cat:'fun', est:true} }
+        { time:'20:30–22:00', dur:'約 1.5 小時（20:30 預約）', type:'sight', place:'taili', title:'💆 泰式按摩（✅ 已預約 20:30 · 6 位）：泰黎里·泰式按摩 SPA', note:'<b>商家已確認預約 12/26 晚上 8:30，6 位</b>（點評在線諮詢）。20:10 入住放低行李，<b>20:20 行過去</b>：喺亞朵南面約 400 m（國源路／興社路一帶，揭陽市第二實驗學校旁邊），步行約 6–10 分鐘（按地圖比例估算）。唔使揸車／叫車。套餐同價錢未核實，入門前問清。',
+          picks:[ { n:'泰黎里·泰式按摩 SPA', d:'揭陽 東升街道蓮花居委（國源路／興社路一帶）· 已預約 12/26 20:30 · 6 位', kw:'泰黎里 泰式按摩SPA 揭阳', c:'揭阳', dp:222 } ], cost:{amt:230, per:'person', cat:'fun', est:true} }
       ],
-      route:['hotelNA','qingao','tropicSquare','gate','nanaoBridge','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY'] },
+      route:['hotelNA','qingao','tropicSquare','gate','nanaoBridge','westlake','guangji','paifang','kaiyuan','gucheng','westlake','hotelJY','taili'] },
 
     D4: { n:4, date:'2026-12-27', label:'12/27（日）', color:'#7a5aa6', area:'揭陽 → 香港',
       title:'Day 4 · 揭陽古城 → 潮汕站 → D663 深圳北 → 地鐵過關返港', summary:'瞓遲少少，09:15 連行李出發，行揭陽古城、學宮（11:30 午休前）、進賢門，食完午餐 14:30 前喺潮汕站還車，搭 D663 16:33 去深圳北（18:23），轉地鐵 4 號線去福田口岸過關，東鐵綫返香港。',
@@ -498,7 +500,7 @@ window.TRIP = {
     { key:'tickets', cat:'ticket', label:'景點門票（廣濟橋 ¥20 等）', amt:30, per:'person', v:'est' },
     { key:'diy', cat:'fun', label:'隱香堂香道 DIY（Day 3，團購 ¥158–185）', amt:160, per:'person', v:'est' },
     { key:'escape', cat:'fun', label:'密室：大師時刻·TIMING「鄭先生—細節推理」（Day 2 15:00，已訂；價錢未顯示，估算 ¥88／人）', amt:88, per:'person', v:'est' },
-    { key:'massage', cat:'fun', label:'泰黎里 泰式按摩（Day 3，已預約；價錢未核實，估算）', amt:230, per:'person', v:'est' },
+    { key:'massage', cat:'fun', label:'泰黎里 泰式按摩（Day 3 20:30 已預約 6 位；價錢未核實，估算）', amt:230, per:'person', v:'est' },
     { key:'misc', cat:'misc', label:'手信、茶葉、雜費', amt:300, per:'person', v:'est' }
   ],
   budgetCats: { rail:'🚄 高鐵', hotel:'🏨 住宿', local:'🚗 本地交通', food:'🍽 餐飲', ticket:'🎫 門票', fun:'🎭 密室·按摩·手作', misc:'🛍 雜項' },
