@@ -23,8 +23,8 @@
   const hm = m => (m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + (m % 60) + ' 分' : '') : m + ' 分鐘');
   const stripNums = s => String(s).replace(/[①-⑳]\s?/g, '');
   /* 大眾點評：撳「點評 App」→ 複製舖名 + 開 App（有 shop ID 就直接試開舖頁）；網頁連結做後備 */
-  const dpUuid = url => { const m = /\/shopinfo\/([A-Za-z0-9]+)/.exec(url || ''); return m ? m[1] : ''; };
-  const dpBtns = (kw, url, label) => '<a class="link-btn dp-app" href="#" data-dpname="' + esc(kw) + '" data-dpuuid="' + dpUuid(url) + '">' + (label || '點評 App') + '</a>' +
+  const dpUuid = url => { const m = /\/shop(?:info|share)\/([A-Za-z0-9]+)/.exec(url || ''); return m ? m[1] : ''; };
+  const dpBtns = (kw, url, label) => '<a class="link-btn dp-app" href="#" data-dpname="' + esc(kw) + '" data-dpuuid="' + dpUuid(url) + '">' + (label || (dpUuid(url) ? '點評 App ↗' : '點評 App（搜尋）')) + '</a>' +
     (url ? '<a class="link-btn dp-web" target="_blank" rel="noopener" href="' + esc(url) + '">網頁</a>' : '');
   const VB = { ok:'<span class="vb ok">已核實</span>', est:'<span class="vb est">估算</span>', na:'<span class="vb na">未公佈</span>' };
 
@@ -754,7 +754,8 @@
     if (!b) return;
     e.preventDefault();
     const name = b.dataset.dpname, uuid = b.dataset.dpuuid;
-    const go = () => { location.href = uuid ? 'dianping://shopinfo?shopuuid=' + uuid : 'dianping://'; };
+    if (uuid) { location.href = 'dianping://shopinfo?shopuuid=' + uuid; return; }  /* 有舖 ID：直接開舖頁，唔使搜尋 */
+    const go = () => { location.href = 'dianping://'; };
     let toast = document.getElementById('dpToast');
     if (!toast) { toast = document.createElement('div'); toast.id = 'dpToast'; document.body.appendChild(toast); }
     toast.textContent = '已複製「' + name + '」— 喺點評 App 搜尋貼上';
@@ -763,12 +764,21 @@
   });
   /* 高德導航：手機直接用 App scheme 開路線（iOS iosamap:// ／ Android amapuri://），開唔到先退返網頁版 */
   document.addEventListener('click', e => {
-    const a = e.target.closest('a.amap-btn[href*="uri.amap.com/navigation"]');
+    const a = e.target.closest('a.amap-btn[href*="uri.amap.com/"]');
     if (!a) return;
     const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
     if (!ios && !android) return;
     e.preventDefault();
-    const q = new URL(a.href).searchParams;
+    const u = new URL(a.href), q = u.searchParams, kind = u.pathname.replace(/\//g, '');
+    const src = 'sourceApplication=chaoshan-trip';
+    let app;
+    if (kind === 'marker') {
+      const pos = (q.get('position') || '').split(',');
+      app = (ios ? 'iosamap://viewMap?' : 'androidamap://viewMap?') + src + '&poiname=' + encodeURIComponent(q.get('name') || '') + '&lat=' + pos[1] + '&lon=' + pos[0] + '&dev=1';
+    } else if (kind === 'search') {
+      app = ios ? 'iosamap://poi?' + src + '&name=' + encodeURIComponent(q.get('keyword') || '')
+                : 'androidamap://poi?' + src + '&keywords=' + encodeURIComponent(q.get('keyword') || '') + '&dev=0';
+    }
     const to = (q.get('to') || '').split(','), from = (q.get('from') || '').split(',');
     const t = { car:0, bus:1, walk:2, ride:3 }[q.get('mode')] ?? 0;
     let p = 'sourceApplication=chaoshan-trip&dlat=' + to[1] + '&dlon=' + to[0] + '&dname=' + encodeURIComponent(to.slice(2).join(',')) + '&dev=1&t=' + t;
@@ -778,7 +788,7 @@
     const onHide = () => { if (document.hidden) left = true; };
     document.addEventListener('visibilitychange', onHide);
     window.addEventListener('pagehide', onHide);
-    location.href = (ios ? 'iosamap://path?' : 'amapuri://route/plan/?') + p;
+    location.href = app || ((ios ? 'iosamap://path?' : 'amapuri://route/plan/?') + p);
     setTimeout(() => {
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('pagehide', onHide);
