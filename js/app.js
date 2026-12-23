@@ -49,6 +49,9 @@
   /* ---------------- links ---------------- */
   const amapMarker = p => 'https://uri.amap.com/marker?position=' + p.lng + ',' + p.lat + '&name=' + encodeURIComponent(p.zh) + '&coordinate=wgs84&callnative=1';
   const amapNav = (a, b) => 'https://uri.amap.com/navigation?from=' + a.lng + ',' + a.lat + ',' + encodeURIComponent(a.zh) + '&to=' + b.lng + ',' + b.lat + ',' + encodeURIComponent(b.zh) + '&mode=car&policy=1&coordinate=wgs84&callnative=1';
+  /* 一鍵導航：由「我的位置」出發，直接喺高德 App 開路線（walk 地點用步行） */
+  const amapGo = (p, mode) => 'https://uri.amap.com/navigation?to=' + p.lng + ',' + p.lat + ',' + encodeURIComponent(p.zh) + '&mode=' + (mode || p.nav || 'car') + '&policy=1&coordinate=wgs84&callnative=1';
+  const goBtn = (p, mode) => '<a class="amap-btn go-btn" target="_blank" rel="noopener" href="' + amapGo(p, mode) + '" title="由你而家位置出發">🧭 高德導航' + (p.approx ? '（終點約略）' : '') + '</a>';
   const appleMap = p => 'https://maps.apple.com/?ll=' + p.lat + ',' + p.lng + '&q=' + encodeURIComponent(p.zh);
   const appleNav = (a, b) => 'https://maps.apple.com/?saddr=' + a.lat + ',' + a.lng + '&daddr=' + b.lat + ',' + b.lng + '&dirflg=d';
   const googleSearch = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.zh + ' ' + (p.area || ''));
@@ -212,6 +215,7 @@
     let links = '';
     if (p) {
       links += '<a class="gmap-btn maponly-btn" data-showplace="' + it.place + '">📍 地圖</a>';
+      links += goBtn(p, it.type === 'walk' ? 'walk' : null);
       links += '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>';
       links += '<a class="apple-btn" target="_blank" rel="noopener" href="' + appleMap(p) + '">Apple</a>';
       if (p.type === 'hotel') links += '<a class="doc-btn" href="#hotel-' + it.place + '">ℹ️ 酒店比較</a>';
@@ -330,7 +334,7 @@
     if (p.ticket) meta.push('🎫 ' + p.ticket);
     if (p.time) meta.push('⏱ 建議停留 ' + p.time);
     if (meta.length) h += '<div class="meta">' + meta.join('<br>') + ' ' + (VB[p.v] || '') + '</div>';
-    h += '<div class="links"><a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德地圖</a><a class="apple-btn" target="_blank" rel="noopener" href="' + appleMap(p) + '">Apple 地圖</a><a class="gmap-btn" target="_blank" rel="noopener" href="' + googleSearch(p) + '">Google</a></div></div>';
+    h += '<div class="links">' + goBtn(p) + '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德地圖</a><a class="apple-btn" target="_blank" rel="noopener" href="' + appleMap(p) + '">Apple 地圖</a><a class="gmap-btn" target="_blank" rel="noopener" href="' + googleSearch(p) + '">Google</a></div></div>';
     return h;
   }
 
@@ -540,7 +544,7 @@
             '<div class="pc"><div class="p"><div class="h">優點</div><ul>' + o.pros.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div><div class="c"><div class="h">缺點</div><ul>' + o.cons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>' +
             '<div class="btn-row links">' + o.links.map(l => '<a class="link-btn" target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + esc(l[0]) + ' ↗</a>').join('') +
             '<a class="gmap-btn maponly-btn" data-showplace="' + (P[o.id] ? o.id : '_' + o.id) + '">📍 地圖</a>' +
-            '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker({ lat:o.lat, lng:o.lng, zh:o.zh }) + '">高德</a></div>' +
+            goBtn({ lat:o.lat, lng:o.lng, zh:o.zh, approx:o.approx }) + '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker({ lat:o.lat, lng:o.lng, zh:o.zh }) + '">高德</a></div>' +
             (o.approx ? '<div class="doc-warn">地圖位置約略（誤差約 300 m）。</div>' : '') + '</div>';
         }).join('') + '</div></div>';
     }).join('');
@@ -615,7 +619,7 @@
       T.foodPlaces.map(f => {
         const p = f.place ? P[f.place] : null;
         const city = /潮州/.test(f.area) ? '潮州' : /揭陽/.test(f.area) ? '揭阳' : '汕头';
-        const mapLinks = p ? '<a class="gmap-btn maponly-btn" data-showplace="' + f.place + '">📍 地圖</a> <a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>'
+        const mapLinks = p ? '<a class="gmap-btn maponly-btn" data-showplace="' + f.place + '">📍 地圖</a> ' + goBtn(p) + ' <a class="amap-btn" target="_blank" rel="noopener" href="' + amapMarker(p) + '">高德</a>'
           : '<a class="amap-btn" target="_blank" rel="noopener" href="' + amapSearch(f.search || f.name, city) + '">高德搜尋</a>';
         const dpCity = f.city || ({ '潮州':221, '揭阳':222 }[city] || 207);
         const dpLink = ' ' + dpBtns(f.dpkw || f.search || f.name.replace(/（.*?）|\(.*?\)/g, ''), f.url);

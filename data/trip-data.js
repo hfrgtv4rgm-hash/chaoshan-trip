@@ -60,7 +60,7 @@ window.TRIP = {
     chaoji: { type:'food', zh:'潮济堂咖啡馆（华银国际大厦店）', en:'Chaojitang Café (Huayin International Building)', lat:23.36395, lng:116.71441, area:'汕頭 龍湖區 長平路 華銀國際大廈 122 號鋪', photo:null, approx:true,
       desc:'中藥舖風格復古咖啡館，有手沖咖啡、Wi-Fi、可充電。',
       tips:'地圖標記係華銀國際大廈位置（OSM），舖位座標未核實。', hours:'08:00–23:00（小紅書）', v:'est' },
-    taili: { type:'sight', zh:'泰黎里·泰式按摩SPA', en:'Tailili Thai Massage SPA', lat:23.5555, lng:116.3846, area:'揭陽 東升街道蓮花居委（國源路／興社路一帶）', photo:null, approx:true,
+    taili: { type:'sight', nav:'walk', zh:'泰黎里·泰式按摩SPA', en:'Tailili Thai Massage SPA', lat:23.5555, lng:116.3846, area:'揭陽 東升街道蓮花居委（國源路／興社路一帶）', photo:null, approx:true,
       desc:'Day 3 晚已預約嘅泰式按摩店。', tips:'座標係按點評地圖截圖相對亞朵位置估算，導航請搜「泰黎里 泰式按摩SPA」。', v:'est' },
     hongji: { type:'food', zh:'洪记茶点王（珠江路店）', en:'Hongji Dim Sum (Zhujiang Road)', lat:23.38006, lng:116.73386, area:'汕頭 龍湖區 珠江路 3 號（珠江路美食街）', photo:null, approx:true,
       desc:'珠江路美食街嘅潮式茶點舖，你提供嘅資料：營業 07:00–凌晨 02:30。',
