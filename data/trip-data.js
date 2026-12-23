@@ -200,7 +200,7 @@ window.TRIP = {
         { time:'21:30–21:50', type:'hotel', place:'hotelQJ', title:'入住 全季酒店（汕頭龍眼南路萬象城店）', note:'<b>3 間已訂（高德，兩張訂單）</b>：① 高級大床房 1 間，<b>唔包早餐</b>（12/23 23:00 前免費取消）；② 商務大床房 2 間，有窗，<b>每間包 2 份早餐</b>（<b>12/22 18:00 前免費取消</b>）。15:00 後入住，12/25 12:00 前退房；前台報入住人姓名即可。', cost:{amt:350, per:'room', cat:'hotel', est:true} },
         { time:'21:50–22:00', type:'walk', title:'步行約 850 m 去龍眼南路美食街' },
         { time:'22:00–23:30', dur:'約 1.5 小時', type:'sight', place:'longyan', title:'龍眼南路美食街 — 夜宵', note:'點評必吃榜就喺附近，6 個人可以分兩三間試。營業時間出發前喺點評睇。', picks:[
-            { n:'拜蟹咖chill', d:'生醃膏蟹、砂鍋粥 · 點評 4.6 · ¥91／人', kw:'拜蟹咖chill', c:'汕头', dp:207, ok:true },
+            { n:'拜蟹咖chill', d:'生醃膏蟹、砂鍋粥 · 飛廈竹園 4 座 108 號（紅番天美食正對面巷子）· 點評 4.6 · ¥91／人', kw:'拜蟹咖chill', c:'汕头', dp:207, ok:true, url:'https://m.dianping.com/shopinfo/H9aIxzyPMWMZrjXd' },
             { n:'豪弟官塘（長平店）', d:'干貝蝦砂鍋粥、魚生 · 點評 4.4 · ¥89／人', kw:'豪弟官塘 长平店', c:'汕头', dp:207, ok:true },
             { n:'雄記牛肉（梅園店）', d:'濕炒牛肉粿條 · 點評 4.4 · ¥25／人', kw:'雄记牛肉 梅园店', c:'汕头', dp:207, ok:true },
             { n:'海記豬血湯（龍眼園店）', d:'豬雜豬血湯 · 連續 6 年上榜 · ¥25／人', kw:'海记猪血汤', c:'汕头', dp:207, ok:true },
@@ -223,7 +223,7 @@ window.TRIP = {
           ], cost:{amt:50, per:'person', cat:'food', est:true} },
         { time:'09:50–10:05', type:'drive', from:'hongji', to:'oldtown', km:8.9, osrm:11, est:15, note:'自駕，泊小公園附近停車場（大型 MPV，泊外圍再步行）' },
         { time:'10:05–11:05', dur:'約 1 小時', type:'sight', place:'oldtown', title:'汕頭老城 ＋ 小公園 — 騎樓街慢慢行（想食可以再試小食）', also:'smallpark', picks:[
-            { n:'侗平腸粉（同平路店）', d:'全家福腸粉 · 點評 4.3 · ¥15／人', kw:'侗平肠粉 同平路', c:'汕头', dp:207, ok:true },
+            { n:'侗平腸粉（同平路店）', d:'全家福腸粉 · 同平路 39 號 · 點評 4.3 · ¥15／人', kw:'侗平肠粉 同平路', c:'汕头', dp:207, ok:true, url:'https://m.dianping.com/shopinfo/G9QSrVmYaUifDGKU' },
             { n:'松英汫洲蠔仔粥（小公園店）', d:'蠔仔烙、蠔仔粥 · 點評 4.4 · ¥65／人（如已開門）', kw:'松英汫洲蚝仔粥', c:'汕头', dp:207, ok:true },
             { n:'老媽宮粽球', d:'鹹甜粽球 · 老字號（唔喺必吃榜）', kw:'老妈宫粽球', c:'汕头', dp:207 }
           ], cost:{amt:20, per:'person', cat:'food', est:true} },
@@ -447,7 +447,7 @@ window.TRIP = {
   ],
   foodPlaces: [
     /* dp = 大眾點評「必吃榜 2026」頁面資料（2026-11-24 查詢）：評分、人均、推薦菜、上榜年數。營業時間未逐間核實。 */
-    { day:'Day 1 夜', name:'拜蟹咖chill·潮汕家庭生腌·潮汕砂锅粥', area:'汕頭 龍眼南路（酒店步行範圍）', dish:'招牌冰鎮膏蟹、生醃、砂鍋粥（227 人推薦）', dp:'4.6 · 2026 新上榜', cost:'¥91／人', v:'ok', city:207 },
+    { day:'Day 1 夜', name:'拜蟹咖chill·潮汕家庭生腌·潮汕砂锅粥', area:'汕頭 龍眼南路（酒店步行範圍）', dish:'招牌冰鎮膏蟹、生醃、砂鍋粥（227 人推薦）', dp:'4.6 · 2026 新上榜', cost:'¥91／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/H9aIxzyPMWMZrjXd' },
     { day:'Day 1 夜', name:'豪弟官塘·鱼生虾生·潮汕砂锅粥（长平店）', area:'汕頭 龍眼南路', dish:'干貝蝦砂鍋粥、魚生蝦生（122 人推薦）', dp:'4.4 · 連續 2 年上榜', cost:'¥89／人', v:'ok', city:207 },
     { day:'Day 1 夜', name:'雄记牛肉（梅园店）', area:'汕頭 龍眼南路', dish:'濕炒牛肉粿條（87 人推薦）', dp:'4.4 · 2026 新上榜', cost:'¥25／人', v:'ok', city:207 },
     { day:'Day 1 夜', name:'创弟牛肉丸', area:'汕頭 龍眼南路', dish:'牛肉丸（34 人推薦）', dp:'4.4 · 連續 2 年上榜', cost:'¥79／人', v:'ok', city:207 },
@@ -456,7 +456,7 @@ window.TRIP = {
     { day:'Day 2 午', name:'丹霞阿弟鹅肉店（丹霞庄中区店）', area:'汕頭 丹霞莊中區（萬象城／蘇寧廣場）', dish:'滷鵝熟食', dp:'4.1（你揀）', cost:'¥21／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/G1GYMBjvNG4QFCD7' },
     { day:'Day 2 午（後備）', name:'阿坤手槌牛肉丸·牛肉火锅（平东一街店）', area:'汕頭 平東一街 17 號（東方公園）', dish:'手槌牛肉丸、潮汕牛肉火鍋', dp:'4.6（你揀）', cost:'¥93／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/H5zYKRD6FLfYDPRI' },
     { day:'Day 2 午 · 甜品', name:'如如糯米铺（总店）', area:'汕頭 丹霞莊西區 36 幢（萬象城／蘇寧廣場）', dish:'糯米甜品', dp:'4.0（你揀）', cost:'¥14／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/G6wN5FG3XAnKsIIY' },
-    { day:'Day 2 早', name:'侗平肠粉（同平路店）', area:'汕頭 小公園商圈', dish:'全家福腸粉（137 人推薦）', dp:'4.3 · 連續 2 年上榜', cost:'¥15／人', v:'ok', city:207 },
+    { day:'Day 2 早', name:'侗平肠粉（同平路店）', area:'汕頭 小公園商圈', dish:'全家福腸粉（137 人推薦）', dp:'4.3 · 連續 2 年上榜', cost:'¥15／人', v:'ok', city:207, url:'https://m.dianping.com/shopinfo/G9QSrVmYaUifDGKU' },
     { day:'Day 2 早（如已開門）', name:'松英汫洲蚝仔粥（小公园店）', area:'汕頭 小公園商圈', dish:'招牌蠔仔烙、蠔仔粥（54 人推薦）', dp:'4.4 · 2026 新上榜', cost:'¥65／人', v:'ok', city:207 },
     { day:'Day 2 早', place:'laomagong', name:'老媽宮粽球', area:'汕頭 小公園', dish:'鹹甜粽球（老字號，唔喺必吃榜）', dp:'—', cost:'約 ¥12／隻（遊記）', v:'est' },
     { day:'Day 1 夜（後備）', name:'雄记牛肉 ／ 创弟牛肉丸 ／ 海记猪血汤', area:'汕頭 龍眼南路（密室附近）', dish:'Day 1 夜宵冇食到嘅補返', dp:'見上面 Day 1', cost:'¥25–79／人', v:'ok', search:'龙眼南路 美食' },
