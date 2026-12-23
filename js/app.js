@@ -761,6 +761,30 @@
     toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 3500);
     (navigator.clipboard ? navigator.clipboard.writeText(name).catch(() => {}) : Promise.resolve()).then(() => setTimeout(go, 250));
   });
+  /* 高德導航：手機直接用 App scheme 開路線（iOS iosamap:// ／ Android amapuri://），開唔到先退返網頁版 */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.amap-btn[href*="uri.amap.com/navigation"]');
+    if (!a) return;
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+    if (!ios && !android) return;
+    e.preventDefault();
+    const q = new URL(a.href).searchParams;
+    const to = (q.get('to') || '').split(','), from = (q.get('from') || '').split(',');
+    const t = { car:0, bus:1, walk:2, ride:3 }[q.get('mode')] ?? 0;
+    let p = 'sourceApplication=chaoshan-trip&dlat=' + to[1] + '&dlon=' + to[0] + '&dname=' + encodeURIComponent(to.slice(2).join(',')) + '&dev=1&t=' + t;
+    if (from.length > 2) p += '&slat=' + from[1] + '&slon=' + from[0] + '&sname=' + encodeURIComponent(from.slice(2).join(','));
+    const web = a.href;
+    let left = false;
+    const onHide = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onHide);
+    location.href = (ios ? 'iosamap://path?' : 'amapuri://route/plan/?') + p;
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onHide);
+      if (!left && !document.hidden) location.href = web;
+    }, 1800);
+  });
   function renderAll(){
     renderPlanSwitches(); renderHero(); renderOverview(); renderWeather(); renderItin();
     renderHotels(); renderTransport(); renderFood(); renderBudget(); renderTips();
